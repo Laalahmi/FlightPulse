@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data
+data/raw/**
+data/interim/**
+data/processed/**
+data/external/**
+*.parquet
+*.csv
+*.zip
+
+# Models
+models/**
+
+# Environment
+.env
+.env.*
+
+# Local DuckDB databases
+*.duckdb
+*.duckdb.wal
+
+# IDE
+.vscode/

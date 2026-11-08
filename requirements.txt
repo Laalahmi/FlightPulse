@@ -1,0 +1,30 @@
+# Data processing
+numpy
+pandas
+duckdb
+pyarrow
+polars
+
+# Machine learning
+scikit-learn
+lightgbm
+
+# Visualization
+matplotlib
+seaborn
+
+# Statistical analysis
+scipy
+statsmodels
+
+# Jupyter
+jupyterlab
+ipykernel
+
+# Utilities
+pyyaml
+tqdm
+joblib
+
+# Testing
+pytest
