@@ -1,0 +1,4 @@
+Month,Input Rows,Output Rows,Excluded Rows,Disrupted Rows,CSV (MB),Parquet (MB),Compression Ratio,Reduction (%),Processing (sec),Conversion Nulls
+1987_10,448620,448620,0,87972,147.18,11.08,13.28,92.47,44.38,{}
+2018_01,570138,570138,0,116174,204.83,20.97,9.77,89.76,58.58,{}
+2024_01,547271,547271,0,148311,197.14,20.48,9.63,89.61,52.76,{}

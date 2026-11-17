@@ -1,0 +1,29 @@
+column,decision
+CRS_DEP_TIME,Previously validated: clock-time compatibility
+DEP_TIME,Previously validated: clock-time compatibility
+WHEELS_OFF,Previously validated: clock-time compatibility
+WHEELS_ON,Previously validated: clock-time compatibility
+CRS_ARR_TIME,Previously validated: clock-time compatibility
+ARR_TIME,Previously validated: clock-time compatibility
+DISTANCE_GROUP,New standalone domain rule
+FIRST_DEP_TIME,Previously validated: clock-time compatibility
+DIV1_AIRPORT_ID,Historical reference validation
+DIV1_AIRPORT_SEQ_ID,Historical reference validation
+DIV1_WHEELS_ON,Previously validated: clock-time compatibility
+DIV1_WHEELS_OFF,Previously validated: clock-time compatibility
+DIV2_AIRPORT_ID,Historical reference validation
+DIV2_AIRPORT_SEQ_ID,Historical reference validation
+DIV2_WHEELS_ON,Previously validated: clock-time compatibility
+DIV2_WHEELS_OFF,Previously validated: clock-time compatibility
+DIV3_AIRPORT_ID,Historical reference validation
+DIV3_AIRPORT_SEQ_ID,Historical reference validation
+DIV3_WHEELS_ON,Previously validated: clock-time compatibility
+DIV3_WHEELS_OFF,Previously validated: clock-time compatibility
+DIV4_AIRPORT_ID,Historical reference validation
+DIV4_AIRPORT_SEQ_ID,Historical reference validation
+DIV4_WHEELS_ON,Previously validated: clock-time compatibility
+DIV4_WHEELS_OFF,Previously validated: clock-time compatibility
+DIV5_AIRPORT_ID,Historical reference validation
+DIV5_AIRPORT_SEQ_ID,Historical reference validation
+DIV5_WHEELS_ON,Previously validated: clock-time compatibility
+DIV5_WHEELS_OFF,Previously validated: clock-time compatibility

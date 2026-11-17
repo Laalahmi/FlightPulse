@@ -1,0 +1,4 @@
+dataset,total_rows,missing_start_dates,missing_end_dates,invalid_intervals,earliest_start,latest_start,latest_finite_end,records_intersecting_development,records_starting_after_development,records_ending_before_development
+carrier,2891,0,605,0,1960-01-01,2026-09-01,2025-12-31,2651,49,191
+airport,20298,0,6632,0,1950-01-01,2026-08-01,2026-07-31,18958,1076,264
+wac,344,0,296,0,1950-01-01,2012-04-01,2012-03-31,326,0,18

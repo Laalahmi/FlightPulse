@@ -14,6 +14,10 @@ data/external/**
 *.csv
 *.zip
 
+# Allow lightweight data-quality reports
+!reports/data_quality/
+!reports/data_quality/*.csv
+
 # Models
 models/**
 
@@ -27,3 +31,7 @@ models/**
 
 # IDE
 .vscode/
+
+# BTS download logs and error screenshots
+reports/bts_download.log
+reports/bts_error_*.png

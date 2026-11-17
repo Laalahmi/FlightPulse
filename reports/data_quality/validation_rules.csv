@@ -1,0 +1,23 @@
+rule_id,column,operator,lower_or_allowed,upper,severity,justification,missing_policy
+R001,YEAR,between,1987,2024.0,hard,Project development-period boundary,evaluate_separately
+R002,QUARTER,between,1,4.0,hard,BTS quarter definition,evaluate_separately
+R003,MONTH,between,1,12.0,hard,Calendar definition,evaluate_separately
+R004,DAY_OF_MONTH,between,1,31.0,hard,Calendar definition; month-specific check later,evaluate_separately
+R005,DAY_OF_WEEK,between,1,7.0,hard,BTS calendar convention,evaluate_separately
+R006,CANCELLED,allowed,"[0, 1]",,hard,BTS cancellation indicator,evaluate_separately
+R007,DIVERTED,allowed,"[0, 1]",,hard,BTS diversion indicator,evaluate_separately
+R008,DEP_DEL15,allowed,"[0, 1]",,hard,BTS departure-delay indicator,evaluate_separately
+R009,ARR_DEL15,allowed,"[0, 1]",,hard,BTS arrival-delay indicator,evaluate_separately
+R010,DEP_DELAY_NEW,min,0,,hard,Early departure delay represented as zero,evaluate_separately
+R011,ARR_DELAY_NEW,min,0,,hard,Early arrival delay represented as zero,evaluate_separately
+R012,DISTANCE,greater_than,0,,hard,Positive route distance in miles,evaluate_separately
+R013,TAXI_OUT,min,0,,hard,Nonnegative elapsed duration,evaluate_separately
+R014,TAXI_IN,min,0,,hard,Nonnegative elapsed duration,evaluate_separately
+R015,ACTUAL_ELAPSED_TIME,min,0,,hard,Nonnegative elapsed duration,evaluate_separately
+R016,AIR_TIME,min,0,,hard,Nonnegative elapsed duration,evaluate_separately
+R017,CARRIER_DELAY,min,0,,hard,Nonnegative delay contribution,evaluate_separately
+R018,WEATHER_DELAY,min,0,,hard,Nonnegative delay contribution,evaluate_separately
+R019,NAS_DELAY,min,0,,hard,Nonnegative delay contribution,evaluate_separately
+R020,SECURITY_DELAY,min,0,,hard,Nonnegative delay contribution,evaluate_separately
+R021,LATE_AIRCRAFT_DELAY,min,0,,hard,Nonnegative delay contribution,evaluate_separately
+R022,CRS_ELAPSED_TIME,greater_than,0,,review,Expected positive scheduled duration,evaluate_separately

@@ -1,0 +1,10 @@
+dataset,column,nonmissing_rows,missing_rows,distinct_values
+carrier_decode,AIRLINE_ID,2891,0,1780
+carrier_decode,CARRIER,2887,4,1826
+carrier_decode,UNIQUE_CARRIER,2885,6,1779
+master_coordinate,AIRPORT_ID,20298,0,6918
+master_coordinate,AIRPORT_SEQ_ID,20298,0,20298
+master_coordinate,AIRPORT,20298,0,6942
+master_coordinate,CITY_MARKET_ID,20298,0,6188
+world_area_codes,WAC,344,0,333
+world_area_codes,WAC_SEQ_ID2,344,0,344

@@ -1,0 +1,11 @@
+dataset,reference_column,distinct_identifiers,merged_intervals
+airport,AIRPORT,6759,6794
+airport,AIRPORT_ID,6729,6732
+airport,AIRPORT_SEQ_ID,19226,19226
+airport,AIRPORT_STATE_CODE,68,69
+airport,AIRPORT_STATE_FIPS,55,56
+airport,CITY_MARKET_ID,6063,6072
+carrier,AIRLINE_ID,1747,1763
+carrier,CARRIER,1796,1945
+carrier,UNIQUE_CARRIER,1747,1763
+wac,WAC,333,335
