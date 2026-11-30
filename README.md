@@ -1,637 +1,330 @@
 # FlightPulse — Flight Disruption Prediction
 
-**An end-to-end machine learning system for predicting U.S. domestic flight disruptions three hours before scheduled departure.**
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-FlightPulse-FF4B4B?logo=streamlit&logoColor=white)](https://flightpulse.streamlit.app/)
+[![Dataset](https://img.shields.io/badge/Dataset-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/mohammedlaalahmi/us-domestic-flight-performance-1987-2025)
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange)
-![DuckDB](https://img.shields.io/badge/DuckDB-Data%20Processing-yellow)
-![Streamlit](https://img.shields.io/badge/Streamlit-Web%20Application-red)
-![Status](https://img.shields.io/badge/Status-Research%20Prototype-green)
+An end-to-end data science and machine learning research project for estimating the probability of U.S. domestic flight disruption three hours before scheduled departure.
 
-## 1. Project Overview
+**Author:** Mohammed Laalahmi — Master of Data Science, Memorial University of Newfoundland.
 
-Flight disruptions represent a significant challenge for passengers, airlines, and airport operators. Delays, cancellations, and diversions can result in missed connections, increased operational costs, and uncertainty in travel planning.
+## 1. Project overview
 
-FlightPulse investigates whether historical flight performance and scheduled flight characteristics can be used to estimate the probability of disruption before a flight departs.
+FlightPulse combines large-scale historical data acquisition, validation, feature engineering, chronological machine learning experiments, independent evaluation and interactive deployment. It is an academic research prototype, not an operational airline warning system.
 
-The project implements a complete machine learning workflow, from large-scale historical data acquisition and validation to model development, independent temporal evaluation, and an interactive prediction application.
-
-### Project Highlights
-
-| Indicator | Value |
+| Key figure | Value |
 |---|---:|
-| Historical flight records collected | 230,890,013 |
-| Historical data coverage | October 1987 – December 2025 |
+| Raw historical records | 230,890,013 |
+| Historical coverage | October 1987–December 2025 |
 | Monthly source files | 459 |
-| Original dataset variables | 109 |
-| Final model features | 19 |
-| Hyperparameter optimization fits | 64 |
-| Final training observations | 5,913,096 |
-| Independent test observations | 7,001,618 |
-| Prediction horizon | 3 hours before departure |
-| Selected model | Random Forest |
+| Original columns | 109 |
+| Final predictors | 19 |
+| Independent test flights | 7,001,618 |
+| Final model | Random Forest |
 
-## 2. Key Results
+## 2. Key results
 
-The final Random Forest model was evaluated on an independent test population covering the entire year of 2025.
+On the independent 2025 test population, the final model achieved Average Precision of 0.359298, ROC-AUC of 0.647390 and Brier Score of 0.171924. It outperformed both the constant-probability and historical-route baselines on all three metrics. Its frozen decision policy reduced hypothetical classification penalties by 17.57% relative to never issuing a warning.
 
-All model selection, preprocessing estimation, hyperparameter optimization, and classification threshold selection were completed before the independent evaluation.
+## 3. Live application
 
-| Model | Average Precision ↑ | ROC-AUC ↑ | Brier Score ↓ |
-|---|---:|---:|---:|
-| Constant Probability | 0.2366 | 0.5000 | 0.1807 |
-| Historical Route Baseline | 0.2754 | 0.5658 | 0.1796 |
-| **Random Forest** | **0.3593** | **0.6474** | **0.1719** |
+**[Launch FlightPulse](https://flightpulse.streamlit.app/)**
 
-The final model achieved:
+The Streamlit application provides a project overview, an interactive prediction form and a model performance dashboard. Users enter the flight date, operating carrier, origin, destination, scheduled departure and arrival times, distance (miles) and scheduled elapsed time (minutes). The application constructs the model features, applies the saved preprocessing and historical mappings, and displays the estimated disruption probability and warning decision.
 
-- **51.84% relative improvement in Average Precision** over the constant probability baseline.
-- **30.44% relative improvement in Average Precision** over the historical route baseline.
-- **4.86% reduction in Brier Score** compared with the constant probability baseline.
-- **17.57% reduction in hypothetical decision penalties** compared with a policy that never issues disruption warnings.
+No raw historical dataset is required to run the application with the published model. The application does not access real-time flight or weather information.
 
-Both predefined predictive success criteria were satisfied on the independent test population.
+## 4. Problem formulation
 
-![Independent Baseline Performance](artifacts/final_evaluation/figures/independent_baseline_performance.png)
+The task is binary classification with a prediction horizon of three hours before scheduled departure. The target `IS_DISRUPTED` is 1 when a flight has an arrival delay of at least 15 minutes, is cancelled, or is diverted. It is 0 when all three outcome indicators are known to be negative. Unresolved outcomes are excluded.
 
-These results demonstrate that scheduled flight characteristics and historical disruption patterns contain useful predictive information, although substantial uncertainty remains.
-
-## 3. Interactive Application
-
-FlightPulse includes an interactive Streamlit application that allows users to estimate the disruption probability of a scheduled flight.
-
-The application provides:
-
-- Flight-specific disruption probability estimates.
-- Cost-sensitive disruption warnings.
-- Historical carrier, airport, and route disruption rates.
-- Model performance visualizations.
-- Independent evaluation results.
-- Information about the model's methodology and limitations.
-
-The application uses the frozen, pretrained Random Forest model and its associated preprocessing components. Retraining is not required to generate predictions.
-
-**Live application:** Deployment link to be added.
-
-## 4. Problem Formulation
-
-FlightPulse formulates flight disruption prediction as a binary classification problem.
-
-A flight is considered disrupted if at least one of the following conditions is satisfied:
-
-- Arrival delay of 15 minutes or more.
-- Flight cancellation.
-- Flight diversion.
-
-The target variable is defined as:
-
-```text
-IS_DISRUPTED = 1 if the flight is delayed, cancelled, or diverted
-IS_DISRUPTED = 0 otherwise
-```
-
-Records with unresolved outcome information are excluded when their disruption status cannot be determined reliably.
-
-The model estimates the conditional probability of disruption given the available flight characteristics:
-
-```text
-P(IS_DISRUPTED = 1 | X)
-```
-
-The intended prediction horizon is three hours before scheduled departure.
-
-Only scheduled flight information and historical statistics are used as predictors. Actual departure times, realized delays, cancellation outcomes, and other post-departure information are excluded from the model inputs.
+Only scheduled information and historical information intended to be available before the prediction cutoff are used as predictors. Actual departure and arrival times, realized delay indicators, cancellation reasons and other post-outcome information are excluded from the model inputs.
 
 ## 5. Dataset
 
-### Data Source
+The original provider is the U.S. Department of Transportation, Bureau of Transportation Statistics (BTS), Reporting Carrier On-Time Performance dataset.
 
-FlightPulse uses the Reporting Carrier On-Time Performance dataset published by the U.S. Department of Transportation's Bureau of Transportation Statistics (BTS).
+- [Official BTS TranStats platform](https://www.transtats.bts.gov/)
+- [FlightPulse historical dataset on Kaggle](https://www.kaggle.com/datasets/mohammedlaalahmi/us-domestic-flight-performance-1987-2025)
 
-**Official source:** [BTS TranStats](https://www.transtats.bts.gov/)
+The source snapshot contains 459 monthly CSV files (`YYYY_MM.csv`) spanning October 1987 through December 2025. Kaggle exposes individual monthly CSV files rather than the original local RAR upload. Users can obtain individual months or download the complete dataset. The full published inventory and byte-for-byte equivalence to the local source snapshot have not yet been independently verified.
 
-**Kaggle dataset:** Publication link to be added.
+| Population | Records |
+|---|---:|
+| Full raw dataset | 230,890,013 |
+| Raw development data, through December 2024 | 223,888,394 |
+| Cleaned development data | 223,888,039 |
+| Raw 2025 test data | 7,001,619 |
+| Eligible 2025 test data | 7,001,618 |
 
-The dataset contains historical records of reported U.S. domestic nonstop flight operations, including:
+The raw snapshot retains missing values and historical anomalies. Public availability does not by itself establish a dataset-specific redistribution license; consult the original provider's terms.
 
-- Scheduled and actual flight times.
-- Airline and airport identifiers.
-- Flight distances.
-- Arrival and departure delays.
-- Cancellations and diversions.
-- Operational characteristics.
-
-### Data Coverage
-
-| Dataset population | Period | Records |
-|---|---|---:|
-| Original collected dataset | Oct 1987 – Dec 2025 | 230,890,013 |
-| Cleaned development archive | Oct 1987 – Dec 2024 | 223,888,039 |
-| Feature engineering population | Jan 2018 – Dec 2024 | 45,967,734 |
-| Final training population | Jan 2024 – Oct 2024 | 5,913,096 |
-| Independent test population | Jan 2025 – Dec 2025 | 7,001,618 |
-
-Different historical periods serve different purposes throughout the project. The complete historical archive supports data understanding and validation, while more recent observations are used for feature engineering and model development.
-
-## 6. Project Architecture
+## 6. Architecture
 
 ```mermaid
 flowchart TD
-    A[BTS Historical Flight Data] --> B[Automated Data Acquisition]
-    B --> C[Raw Monthly CSV Files]
-    C --> D[Data Validation and Cleaning]
-    D --> E[Partitioned Parquet Storage]
-    E --> F[Exploratory Data Analysis]
-    F --> G[Feature Engineering]
-    G --> H[Temporal Preprocessing]
-    H --> I[Baseline Models]
-    H --> J[Candidate ML Models]
-    J --> K[Training Window Selection]
-    K --> L[Hyperparameter Optimization]
-    I --> M[Model Comparison]
-    L --> M
-    M --> N[Classification Threshold Selection]
-    N --> O[Final Model Refitting]
-    O --> P[Frozen Model Artifact]
-    P --> Q[Independent 2025 Evaluation]
-    P --> R[Inference Pipeline]
-    R --> S[Streamlit Application]
+    A[BTS monthly CSV files] --> B[Structural validation and cleaning]
+    B --> C[Partitioned Parquet]
+    C --> D[Exploratory data analysis]
+    C --> E[Deterministic feature engineering]
+    D --> E
+    E --> F[Chronological development experiments]
+    F --> G[Model and decision policy selection]
+    G --> H[Final refit and artifact freeze]
+    H --> I[Independent 2025 evaluation]
+    H --> J[Inference pipeline]
+    J --> K[Streamlit application]
 ```
 
-The workflow separates data acquisition, deterministic feature engineering, fitted preprocessing, model development, independent evaluation, and application inference.
+## 7. Data engineering
 
-## 7. Data Engineering
+Python and Playwright automate monthly BTS exports. The acquisition pipeline organizes files by monthly period and preserves unique filenames. Structural validation checks inventory completeness, duplicate periods, headers, row structure and parsing. Cleaning removes redundant and structurally empty columns, constructs the composite target and excludes unresolved outcomes. The cleaned data retains 83 columns and is stored in year/month-partitioned Parquet for efficient analytical processing.
 
-Processing more than 230 million flight records required a memory-conscious data engineering approach.
+Chunked processing, DuckDB and PyArrow allow the project to work beyond available memory. The development dataset is separated from the reserved 2025 evaluation period; initial structural inventory checks included the reserved year, but substantive test analysis was deferred until after freezing the model.
 
-### Data Acquisition
+## 8. Exploratory data analysis
 
-An automated Playwright-based acquisition pipeline was developed to retrieve monthly historical flight records from BTS TranStats.
+The focused EDA covers 2022–2024 (20,656,103 flights). It examines disruption prevalence, temporal patterns, airline and airport differences, scheduled flight characteristics and data quality. Exploratory associations are descriptive rather than causal. The feature-engineering population covers 2018–2024 (45,967,734 flights).
 
-The acquisition workflow supports:
+## 9. Feature engineering
 
-- Concurrent monthly downloads.
-- Retry handling.
-- Historical file organization.
-- Unique monthly filenames.
-- Automated extraction.
+The final representation contains 11 numerical variables, four historical-rate features and four season indicators.
 
-### Data Validation
-
-The collected data underwent extensive validation, including:
-
-- Monthly file completeness.
-- Schema consistency.
-- Duplicate period detection.
-- Malformed record detection.
-- Data type compatibility.
-- Missing value analysis.
-- Domain and temporal consistency.
-- Target variable consistency.
-- Row-count reconciliation.
-
-### Storage and Processing
-
-The validated data was converted into partitioned Parquet files to improve storage efficiency and analytical performance.
-
-DuckDB, PyArrow, and chunk-based processing were used to manage large historical populations without requiring the complete dataset to be loaded into memory.
-
-```text
-data/
-├── raw/
-├── interim/
-└── processed/
-    ├── eda/
-    │   └── year=YYYY/month=MM/
-    └── features/
-        └── year=YYYY/month=MM/
-```
-
-## 8. Feature Engineering
-
-The final model uses 19 features derived from scheduled flight information and historical disruption statistics.
-
-| Feature group | Number of features |
-|---|---:|
-| Flight distance and scheduled duration | 2 |
-| Scheduled departure and arrival timing | 6 |
-| Calendar characteristics | 3 |
-| Historical disruption rates | 4 |
-| Seasonal indicators | 4 |
-| **Total** | **19** |
-
-### Historical Disruption Encoding
-
-Historical disruption rates are constructed for four high-cardinality categorical variables:
-
-- Operating airline.
-- Origin airport.
-- Destination airport.
-- Origin–destination route.
-
-Smoothed historical rates are calculated using:
-
-```text
-Smoothed rate = (D + α × p_global) / (N + α)
-```
-
-Where:
-
-- D is the historical number of disruptions for a category.
-- N is the historical number of flights for that category.
-- p_global is the overall historical disruption rate.
-- α is the smoothing parameter, set to 100.
-
-Smoothing reduces the instability of estimates for categories with limited historical observations.
-
-Previously unseen categories are assigned the global historical disruption rate.
-
-### Temporal Features
-
-Scheduled departure and arrival times are represented using both hour-based and cyclical features.
-
-```text
-time_sin = sin(2π × hour / 24)
-time_cos = cos(2π × hour / 24)
-```
-
-This representation preserves the cyclical relationship between times near midnight.
-
-Additional calendar features capture weekday, month, weekend status, and season.
-
-## 9. Experimental Design
-
-A chronological experimental design was adopted to reflect the temporal nature of flight operations and reduce the risk of data leakage.
-
-| Period | Purpose |
+| Group | Features |
 |---|---|
-| 2018–2022 | Historical information and training development |
-| 2023 | Temporal cross-validation and hyperparameter optimization |
-| 2024 | Development validation, model comparison, and threshold selection |
-| 2025 | Independent final evaluation |
+| Scheduled flight characteristics | `DISTANCE`, `CRS_ELAPSED_TIME` |
+| Scheduled timing | `departure_hour`, `arrival_hour`, `departure_time_sin`, `departure_time_cos`, `arrival_time_sin`, `arrival_time_cos` |
+| Calendar | `day_of_week`, `month_of_year`, `is_weekend` |
+| Historical rates | `carrier_disruption_rate`, `origin_disruption_rate`, `destination_disruption_rate`, `route_disruption_rate` |
+| Season one-hot indicators | `season_winter`, `season_spring`, `season_summer`, `season_fall` |
 
-The project uses several safeguards against information leakage:
+Cyclic sine/cosine features represent time of day continuously around midnight. The route is directional (origin to destination). Historical-rate encoding handles high-cardinality categories without creating thousands of binary indicators. Unseen categories use the historical global rate. The smoothing rule is:
 
-- Chronological training and evaluation periods.
-- Historical encodings constructed from earlier observations.
-- A conservative two-month historical data availability buffer.
-- Preprocessing parameters estimated from eligible training data.
-- Exclusion of post-departure predictors.
-- Final model and threshold freezing before independent evaluation.
+`rate = (disruptions + alpha * global_rate) / (flights + alpha)`
 
-The two-month buffer is a conservative modeling assumption intended to account for potential reporting delays. It does not represent a verified guarantee of actual BTS publication timing.
+with `alpha = 100`. Historical snapshots use an expanding history beginning in 2018 and a conservative two-calendar-month availability buffer. This buffer is an assumption, not a verification of actual BTS publication timestamps.
 
-## 10. Model Development
+Scheduled durations outside 10–720 minutes or missing are imputed with the eligible training median. The final median is 130 minutes. Logistic Regression uses scaling for continuous predictors; tree-based models do not require scaling. Final model inputs use float32.
 
-Three machine learning algorithms were evaluated.
+## 10. Experimental design
 
-| Algorithm | Motivation |
-|---|---|
-| Logistic Regression | Interpretable linear probabilistic benchmark |
-| Random Forest | Nonlinear relationships and feature interactions |
-| LightGBM | Efficient gradient-boosted decision trees |
+All substantive model selection respects chronology. Random train/test splitting is avoided to reduce temporal leakage. Four quarterly validation folds in 2023 support hyperparameter selection, while 2024 is used for development comparisons and decision-policy selection. The 2025 population remains reserved for final independent evaluation.
 
-Two additional reference models were implemented:
+Historical mappings are constructed from eligible past data, with monthly snapshots during training and fixed mappings for validation and test. Fitted preprocessing is derived from eligible training data only. A two-month buffer also restricts eligible training outcomes.
 
-1. Constant probability baseline.
-2. Historical route disruption-rate baseline.
+## 11. Candidate models and baselines
 
-### Training Window Selection
+- Constant probability: eligible training disruption prevalence.
+- Historical route: smoothed historical route disruption probability, with a global fallback.
+- Logistic Regression: interpretable linear probabilistic benchmark.
+- Random Forest: nonlinear ensemble capturing interactions.
+- LightGBM: gradient-boosted trees for efficient nonlinear modeling.
 
-Alternative historical training windows of 12 and 24 nominal months were compared to investigate the trade-off between historical sample size and relevance to more recent flight operations.
+Average Precision is the primary comparison metric because disruptions are the minority class and the project emphasizes ranking disrupted flights. ROC-AUC and Brier Score complement it; classification metrics are evaluated after a decision threshold is selected. Average Precision is not trapezoidal PR-AUC.
 
-A nominal 12-month training window was selected. After applying the two-month availability buffer, the final model used ten eligible months of training observations.
+## 12. Model selection and optimization
 
-### Hyperparameter Optimization
+A nominal 12-month training window was compared with a nominal 24-month window. The selected nominal 12-month window contains 10 eligible months after the availability buffer. A total of 64 hyperparameter-validation fits were completed across the three candidate models.
 
-Hyperparameter optimization was performed using four chronological validation folds covering 2023.
-
-A total of 64 model fits were completed.
-
-Average Precision was used as the primary model selection metric because the disruption outcome is imbalanced and the project focuses on identifying flights with elevated disruption risk.
-
-### Final Development Comparison
-
-| Model | Average Precision | ROC-AUC | Brier Score |
+| Model (selected configuration) | 2024 AP | ROC-AUC | Brier Score |
 |---|---:|---:|---:|
-| Logistic Regression | 0.3269 | 0.6301 | 0.1666 |
-| LightGBM | 0.3406 | 0.6480 | 0.1638 |
-| **Random Forest** | **0.3476** | **0.6551** | **0.1628** |
+| Logistic Regression | 0.326866 | 0.630096 | 0.166602 |
+| Random Forest | 0.347618 | 0.655102 | 0.162806 |
+| LightGBM | 0.340645 | 0.648000 | 0.163823 |
 
-Random Forest was selected because it achieved the strongest overall predictive performance on the development validation population.
+Random Forest was selected based on development performance, particularly the primary metric, Average Precision. These are development results rather than independent test estimates.
 
-## 11. Final Model Configuration
+## 13. Final model configuration
 
-| Hyperparameter | Selected value |
+| Parameter | Value |
 |---|---|
-| Number of estimators | 100 |
-| Maximum tree depth | 15 |
-| Minimum samples per leaf | 20 |
-| Maximum features | sqrt |
-| Bootstrap | True |
-| Class weighting | None |
-| Random state | 42 |
+| Configuration | RF-01 |
+| n_estimators | 100 |
+| max_depth | 15 |
+| min_samples_leaf | 20 |
+| max_features | sqrt |
+| bootstrap | True |
+| class_weight | None |
+| random_state | 42 |
+| n_jobs | 2 |
 
-The final model was refitted using 5,913,096 eligible observations from January through October 2024.
+The model was refitted on 5,913,096 eligible flights from January through October 2024. The final historical mapping uses 44,801,749 flights from January 2018 through October 2024, with a global disruption rate of approximately 20.74%. The refit uses the selected configuration without further tuning on 2025.
 
-The fitted model, preprocessing components, historical mappings, feature configuration, decision threshold, and training metadata were packaged into a single serialized artifact.
+The combined model and preprocessing artifact is approximately 205 MiB and is distributed through Git LFS.
 
-The final artifact was reloaded and verified before independent evaluation. A SHA-256 checksum was generated to support artifact integrity verification.
+## 14. Cost-sensitive decision policy
 
-## 12. Cost-Sensitive Decision Policy
+A warning is issued when the predicted probability is at least the frozen threshold of approximately 0.2517319457. Threshold selection minimizes the validation penalty `FP + 3 * FN`, assigning a hypothetical false-negative cost three times the false-positive cost. The ratio is an illustrative decision preference rather than a measured economic cost.
 
-A predicted probability does not automatically determine whether a disruption warning should be issued.
+The threshold is selected on 2024 validation predictions and transferred unchanged to the refitted model and independent test population. The exact threshold is stored in the artifact; the value shown here is rounded.
 
-FlightPulse uses a cost-sensitive decision policy that assigns different hypothetical penalties to classification errors.
+## 15. Independent 2025 evaluation
 
-| Error | Relative penalty |
-|---|---:|
-| False positive | 1 |
-| False negative | 3 |
+The final artifact and decision policy were frozen before substantive evaluation of 2025. The test population contains 7,001,618 flights, including 1,656,772 disruptions (23.66%). No test outcomes are used to select models, fit preprocessing, calibrate probabilities or adjust the threshold.
 
-Missing a disrupted flight is therefore assumed to be three times more costly than issuing an unnecessary warning.
+| Model | Average Precision ↑ | ROC-AUC ↑ | Brier Score ↓ |
+|---|---:|---:|---:|
+| Constant probability | 0.236627 | 0.500000 | 0.180713 |
+| Historical route | 0.275449 | 0.565803 | 0.179622 |
+| **Random Forest** | **0.359298** | **0.647390** | **0.171924** |
 
-The decision threshold was selected using the 2024 development validation population.
+Random Forest achieves approximately 51.84% higher AP than the constant baseline and 30.44% higher AP than the route baseline. Both predefined AP success criteria are satisfied.
 
-```text
-Selected threshold ≈ 0.251732
+### Classification results at the frozen threshold
 
-Issue warning if:
-P(disruption) ≥ selected threshold
-```
-
-The threshold was frozen before the independent evaluation and was not adjusted using 2025 outcomes.
-
-The penalty configuration represents an illustrative decision scenario rather than empirically measured financial or operational costs.
-
-## 13. Independent Evaluation
-
-The final model was evaluated on 7,001,618 flights from January through December 2025.
-
-The independent population contained:
-
-| Outcome | Flights |
-|---|---:|
-| Disrupted | 1,656,772 |
-| Non-disrupted | 5,344,846 |
-| Total | 7,001,618 |
-| Disruption prevalence | 23.66% |
-
-### Discrimination Performance
-
-![Discrimination Curves](artifacts/final_evaluation/figures/independent_discrimination_curves.png)
-
-The final model outperformed both reference models in Average Precision and ROC-AUC.
-
-Its Average Precision was approximately 1.52 times the independent disruption prevalence.
-
-### Classification Performance
-
-At the frozen decision threshold:
-
-| Metric | Result |
+| Metric | Value |
 |---|---:|
 | Precision | 35.04% |
 | Recall | 46.00% |
 | Specificity | 73.56% |
-| F1-score | 39.77% |
+| F1 | 0.397747 |
 | Accuracy | 67.04% |
 | Balanced accuracy | 59.78% |
 | Warning rate | 31.07% |
 
-![Confusion Matrix](artifacts/final_evaluation/figures/independent_confusion_matrix.png)
+| Actual / predicted | No warning | Warning |
+|---|---:|---:|
+| Not disrupted | 3,931,791 | 1,413,055 |
+| Disrupted | 894,710 | 762,062 |
 
-### Probability Calibration
+### Decision-policy comparison
 
-![Probability Calibration](artifacts/final_evaluation/figures/independent_probability_calibration.png)
+| Policy | Total hypothetical penalty | Penalty per flight |
+|---|---:|---:|
+| Never warn | 4,970,316 | 0.709881 |
+| Always warn | 5,344,846 | 0.763373 |
+| Default threshold (0.5) | 4,877,837 | 0.696673 |
+| Frozen threshold | 4,097,185 | 0.585177 |
 
-The model achieved a Brier Score of 0.1719 and demonstrated improved probabilistic accuracy relative to both baselines.
+The frozen policy reduces the penalty by 17.57% versus never warning, 23.34% versus always warning, and 16.00% versus the default threshold. These are hypothetical penalty reductions, not financial savings.
 
-However, calibration analysis identified some systematic underestimation of disruption probabilities, highlighting an opportunity for future improvement.
+### Diagnostic figures
 
-### Decision Policy Evaluation
+![Independent discrimination curves](artifacts/final_evaluation/figures/independent_discrimination_curves.png)
 
-| Decision policy | Total hypothetical penalty |
-|---|---:|
-| Never issue warnings | 4,970,316 |
-| Always issue warnings | 5,344,846 |
-| Default threshold of 0.50 | 4,877,837 |
-| **Frozen optimized threshold** | **4,097,185** |
+![Independent calibration](artifacts/final_evaluation/figures/independent_probability_calibration.png)
 
-![Decision Policy Evaluation](artifacts/final_evaluation/figures/independent_decision_policy_costs.png)
+![Independent decision policy costs](artifacts/final_evaluation/figures/independent_decision_policy_costs.png)
 
-The frozen threshold achieved the lowest penalty among the evaluated policies.
+The model displays modest discrimination and underestimates the aggregate disruption prevalence: mean predicted probability is approximately 21.57%, compared with an observed rate of 23.66%. No post-hoc recalibration was fitted on the test data.
 
-These improvements represent reductions in hypothetical relative penalties, not measured financial savings.
+## 16. Technology stack
 
-## 14. Technology Stack
+Python 3.11, Playwright, NumPy, pandas, DuckDB, PyArrow, Polars, scikit-learn, LightGBM, SciPy, joblib, Matplotlib, Seaborn, Plotly, JupyterLab, Streamlit, Git and Git LFS. The shared `requirements.txt` records the project dependencies.
 
-| Category | Technologies |
-|---|---|
-| Programming | Python |
-| Data acquisition | Playwright |
-| Data processing | Pandas, NumPy, DuckDB, PyArrow, Polars |
-| Machine learning | Scikit-learn, LightGBM |
-| Statistical analysis | SciPy, Statsmodels |
-| Visualization | Matplotlib, Seaborn, Plotly |
-| Application development | Streamlit |
-| Model serialization | Joblib |
-| Research environment | JupyterLab |
-| Version control | Git, GitHub, Git LFS |
-
-## 15. Repository Structure
+## 17. Repository structure
 
 ```text
 FlightPulse/
+├── app.py
+├── inference.py
+├── requirements.txt
+├── README.md
 ├── .streamlit/
 │   └── config.toml
-├── artifacts/
-│   ├── final_model/
-│   └── final_evaluation/
-│       └── figures/
 ├── notebooks/
 │   ├── 01_data_ingestion_and_understanding.ipynb
 │   ├── 02_eda.ipynb
 │   ├── 03_feature_engineering.ipynb
 │   ├── 04_model_development.ipynb
 │   └── 05_final_model_refitting_and_evaluation.ipynb
-├── src/
-│   └── flightpulse/
-│       └── ingestion/
-│           ├── download_bts_async.py
-│           ├── extract_bts.py
-│           └── inspect_transtats.py
-├── app.py
-├── inference.py
-├── requirements.txt
-├── .gitattributes
-├── .gitignore
-└── README.md
+├── src/flightpulse/ingestion/
+│   ├── download_bts_async.py
+│   ├── extract_bts.py
+│   └── inspect_transtats.py
+└── artifacts/
+    ├── final_model/
+    │   ├── flightpulse_final_model.joblib
+    │   └── model metadata and configuration files
+    └── final_evaluation/
+        ├── evaluation tables
+        └── figures/
 ```
 
-Large datasets, intermediate models, individual flight predictions, and temporary research artifacts are excluded from the repository.
+This is a simplified tree. Raw data, intermediate datasets, local reports, documentation and intermediate checkpoints are excluded from the public working tree. The final artifact and selected evaluation outputs are retained.
 
-The final model is distributed using Git Large File Storage.
+## 18. Installation and local application
 
-## 16. Installation
+Install Python 3.11, Git and Git LFS. In Windows CMD:
 
-### Prerequisites
-
-- Python 3.11
-- Git
-- Git LFS
-
-### Clone the Repository
-
-```bash
+```cmd
 git lfs install
 git clone https://github.com/Laalahmi/FlightPulse.git
 cd FlightPulse
 git lfs pull
-```
-
-### Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-On Windows:
-
-```cmd
+py -3.11 -m venv .venv
 .venv\Scripts\activate
-```
-
-On Linux or macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-### Install Dependencies
-
-```bash
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-```
-
-## 17. Run the Application
-
-Launch the Streamlit application from the project root:
-
-```bash
 streamlit run app.py
 ```
 
-Open the application in your browser:
+On macOS/Linux, use `python3.11 -m venv .venv` and `source .venv/bin/activate` instead of the Windows virtual-environment commands. The local application typically opens at http://localhost:8501. A complete clean-environment reproduction across platforms has not been verified. Only load serialized model artifacts from trusted sources.
+
+## 19. Reproducing the research
+
+### Step 1 — Obtain the data
+
+**Option A: Kaggle (recommended).** Visit the [published dataset](https://www.kaggle.com/datasets/mohammedlaalahmi/us-domestic-flight-performance-1987-2025), download the complete dataset and extract any download ZIP into `data/raw/`. The individual CSVs must be directly inside that directory, not nested in a second folder.
+
+Alternatively, install the Kaggle CLI and configure authentication following [Kaggle account settings](https://www.kaggle.com/settings). From the repository root:
+
+```cmd
+python -m pip install -U kaggle
+kaggle datasets download -d mohammedlaalahmi/us-domestic-flight-performance-1987-2025 -p data/raw --unzip
+```
+
+Keep credentials outside the repository. Ensure substantial free disk space for downloaded, extracted and processed datasets. The complete download has not yet been verified.
+
+**Option B: Original BTS source.** Use the ingestion scripts in `src/flightpulse/ingestion/` to acquire and extract monthly exports. Install the Playwright Chromium browser using `python -m playwright install chromium`. Review script paths and configuration before execution. BTS data may be revised after the original snapshot was collected.
+
+### Step 2 — Verify the monthly inventory
+
+Expected local layout:
 
 ```text
-http://localhost:8501
+data/raw/
+├── 1987_10.csv
+├── 1987_11.csv
+├── ...
+└── 2025_12.csv
 ```
 
-The application uses the pretrained model included in the repository. Historical raw datasets are not required to run the application.
+From the repository root, run:
 
-## 18. Reproducing the Research
-
-The research workflow is organized into five sequential Jupyter notebooks.
-
-| Notebook | Purpose |
-|---|---|
-| 01 | Data ingestion, validation, understanding, and cleaning |
-| 02 | Exploratory data analysis |
-| 03 | Deterministic feature engineering |
-| 04 | Experimental design, preprocessing, model development, optimization, and selection |
-| 05 | Final model refitting, artifact freezing, and independent evaluation |
-
-### Step 1 — Obtain the Dataset
-
-The historical dataset can be obtained through either:
-
-- The original BTS data acquisition scripts included in the repository.
-- The FlightPulse historical dataset on Kaggle, once published.
-
-For automated BTS acquisition, install the Playwright browser:
-
-```bash
-python -m playwright install chromium
+```python
+from pathlib import Path
+expected = {f"{y}_{m:02d}.csv" for y in range(1987, 2026)
+            for m in range(1, 13) if (y, m) >= (1987, 10)}
+actual = {p.name for p in Path("data/raw").glob("*.csv")}
+assert actual == expected, (sorted(expected - actual), sorted(actual - expected))
+print(f"Verified monthly inventory: {len(actual)} files")
 ```
 
-The ingestion scripts are located in:
+Inventory validation alone does not establish data integrity. The first notebook performs more extensive checks.
 
-```text
-src/flightpulse/ingestion/
-```
+### Step 3 — Run the notebooks
 
-Place the extracted monthly CSV files in the expected raw data directory, preserving the unique monthly filenames.
+Launch `jupyter lab` in the activated environment. Review local path settings and execute the five notebooks in numbered order. Notebook 01 acquires/validates and cleans data; 02 explores the development population; 03 constructs deterministic features; 04 conducts model and decision-policy selection; 05 refits, freezes and evaluates the final artifact. Preserve the 2025 holdout during development. Full reproduction is computationally expensive and may require additional local configuration and regeneration of excluded intermediate artifacts. A fresh-clone end-to-end research run has not been completed.
 
-### Step 2 — Launch JupyterLab
+## 20. Limitations and future work
 
-```bash
-jupyter lab
-```
-
-### Step 3 — Execute the Notebooks
-
-Execute notebooks 01 through 05 in their specified order.
-
-The notebooks generate the required processed datasets, fitted preprocessing components, intermediate models, experimental results, and final evaluation artifacts.
-
-The complete workflow requires substantial storage, computational resources, and execution time. The pretrained model and retained notebook outputs provide a more convenient alternative for users interested in inspecting the results or running the application.
-
-A complete reproduction from a fresh environment has not yet been independently verified.
-
-## 19. Limitations
-
-FlightPulse is a research prototype rather than a production-ready operational forecasting system.
-
-Its principal limitations include:
-
-- The absence of real-time weather, aircraft rotation, air traffic, and airport congestion information.
-- Limited discrimination despite improvements over historical baselines.
-- Remaining probability calibration errors.
-- A composite target that combines different types of flight disruptions.
-- A fixed historical mapping during independent evaluation.
-- Hypothetical rather than empirically measured classification penalties.
-- Unverified historical data publication timing assumptions.
-- Independent evaluation focused primarily on aggregate annual performance, without completing the originally planned temporal and subgroup performance diagnostics.
-
-At the selected operating threshold, the model misses approximately 54% of disrupted flights. Approximately 65% of issued warnings correspond to flights that are not ultimately disrupted.
-
-Predictions should therefore be interpreted as probabilistic risk estimates rather than definitive forecasts.
-
-## 20. Future Improvements
-
-Potential extensions include:
-
-- Integration of historical and forecast weather data.
-- Aircraft rotation and inbound flight information.
-- Dynamic airport congestion indicators.
-- Rolling historical disruption features.
-- Separate models for delays, cancellations, and diversions.
-- Probability calibration using dedicated validation data.
-- Periodic model retraining and monitoring.
-- More comprehensive temporal and subgroup evaluation.
-- Integration with real-time flight information services.
-- Deployment through a dedicated prediction API.
+- Static schedule and historical predictors omit live weather, aircraft rotations, congestion and operational updates.
+- The three-hour cutoff and two-month historical availability buffer are design assumptions; exact historical feature availability is not established.
+- The composite target combines different disruption mechanisms. Already-known cancellations may complicate the intended prospective prediction interpretation.
+- The selected model misses approximately 54% of test disruptions, and approximately 65% of warnings are false alarms.
+- The penalty ratio is hypothetical; operational costs and user preferences require real-world validation.
+- Historical mappings are frozen rather than updated in real time, and probability calibration remains imperfect.
+- Planned independent monthly/subgroup diagnostics were not completed; the reported independent evaluation is aggregate.
+- Future work includes timestamped weather and operational features, additional temporal validation, calibration using separate development data, subgroup diagnostics and prospective deployment monitoring.
 
 ## 21. Author
 
-**Mohammed Laalahmi**
+**Mohammed Laalahmi** — Master of Data Science student at Memorial University of Newfoundland, Canada, with interests in data engineering, applied machine learning and large-scale data processing.
 
-Master of Data Science — Memorial University of Newfoundland
-
-Interests: Data Engineering, Machine Learning, Business Intelligence, and Applied Data Science.
-
-[GitHub Profile](https://github.com/Laalahmi)
+- [GitHub profile](https://github.com/Laalahmi)
+- [Kaggle dataset](https://www.kaggle.com/datasets/mohammedlaalahmi/us-domestic-flight-performance-1987-2025)
+- [Live application](https://flightpulse.streamlit.app/)
 
 ## 22. Acknowledgments
 
-This project was developed as part of graduate-level coursework in Practical Machine Learning at Memorial University of Newfoundland.
-
-The historical flight data was provided by the U.S. Department of Transportation's Bureau of Transportation Statistics.
-
-The project also benefited from open-source Python libraries, technical documentation, and AI-assisted research, problem understanding, debugging, and code development.
-
----
-
-**FlightPulse — From historical flight data to actionable probabilistic insights.**
+Developed as part of graduate-level Practical Machine Learning coursework at Memorial University of Newfoundland. Original flight records are provided by the U.S. Department of Transportation, Bureau of Transportation Statistics. ChatGPT was used as a research, explanation, coding and documentation assistance tool during project development. The reported results are based on executed project experiments rather than generated example metrics.
