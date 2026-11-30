@@ -1,0 +1,16 @@
+{
+    "artifact_filename": "flightpulse_final_model.joblib",
+    "artifact_loading_seconds": 1.6876585999852978,
+    "verification_elapsed_seconds": 58.792469400010305,
+    "preprocessing_verification_rows": 5445,
+    "preprocessing_max_absolute_difference": 0.0,
+    "prediction_verification_rows": 10000,
+    "probability_tolerance": 1e-12,
+    "maximum_probability_difference": 4.440892098500626e-16,
+    "mean_probability_difference": 3.47874506978485e-17,
+    "classification_mismatches": 0,
+    "checks_passed": 18,
+    "total_checks": 18,
+    "reload_verification_completed": true,
+    "independent_test_used": false
+}

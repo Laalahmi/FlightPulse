@@ -1,9 +1,0 @@
-dataset,identifier_column,distinct_identifiers,distinct_intervals,identifiers_with_multiple_intervals,identifiers_with_overlaps,identifiers_with_gaps
-carrier,AIRLINE_ID,1780,2492,344,103,18
-carrier,CARRIER,1826,2490,394,108,141
-carrier,UNIQUE_CARRIER,1779,2488,343,102,18
-airport,AIRPORT_ID,6918,20298,5033,0,3
-airport,AIRPORT_SEQ_ID,20298,20298,0,0,0
-airport,AIRPORT,6942,20298,5049,0,42
-airport,CITY_MARKET_ID,6188,19872,4685,384,15
-wac,WAC,333,344,10,0,2

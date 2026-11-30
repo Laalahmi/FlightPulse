@@ -1,0 +1,6 @@
+case,probability,predicted_class,expected_class,passed
+Zero probability,0.0,0,0,True
+Immediately below threshold,0.25173194574987146,0,0,True
+Exactly at threshold,0.2517319457498715,1,1,True
+Immediately above threshold,0.25173194574987157,1,1,True
+Maximum probability,1.0,1,1,True

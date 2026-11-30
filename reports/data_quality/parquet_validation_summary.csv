@@ -1,9 +1,0 @@
-,value
-Parquet files,447.0
-Total records,223888039.0
-Columns,83.0
-Schema mismatches,0.0
-Row-count mismatches,0.0
-Unresolved records excluded,355.0
-Introduced conversion nulls,16.0
-Parquet storage (GB),7.35

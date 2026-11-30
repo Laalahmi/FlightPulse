@@ -1,0 +1,15 @@
+component,identical
+artifact_version,True
+model_name,True
+configuration_id,True
+hyperparameters,True
+common_preprocessor,True
+model_preprocessor,True
+historical_mapping,True
+feature_names,True
+transformation_config,True
+classification_threshold,True
+decision_policy,True
+refit_configuration,True
+training_metadata,True
+environment_metadata,True

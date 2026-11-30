@@ -1,0 +1,262 @@
+{
+    "project": "FlightPulse",
+    "manifest_version": "1.0.0",
+    "verification_timestamp_utc": "2026-11-28T04:11:32.493306+00:00",
+    "model_name": "random_forest",
+    "configuration_id": "RF-01",
+    "model_artifact_sha256": "4e93e92a93158e1b28f3772f4323218e8c05b2ba0c4d4d638f2092d744110a97",
+    "test_year": 2025,
+    "test_start": "2025-01-01",
+    "test_end_exclusive": "2026-01-01",
+    "prediction_horizon_hours": 3,
+    "target": "IS_DISRUPTED",
+    "positive_class": 1,
+    "classification_threshold": 0.2517319457498715,
+    "decision_rule": "model_probability >= classification_threshold",
+    "population": {
+        "eligible_observations": 7001618,
+        "predicted_observations": 7001618,
+        "population_coverage": 1.0,
+        "monthly_partitions": 12
+    },
+    "prediction_schema": [
+        {
+            "column": "FL_DATE",
+            "data_type": "timestamp[us]",
+            "nullable": false
+        },
+        {
+            "column": "year",
+            "data_type": "int64",
+            "nullable": false
+        },
+        {
+            "column": "month",
+            "data_type": "string",
+            "nullable": false
+        },
+        {
+            "column": "OP_UNIQUE_CARRIER",
+            "data_type": "string",
+            "nullable": false
+        },
+        {
+            "column": "ORIGIN",
+            "data_type": "string",
+            "nullable": false
+        },
+        {
+            "column": "DEST",
+            "data_type": "string",
+            "nullable": false
+        },
+        {
+            "column": "route",
+            "data_type": "string",
+            "nullable": false
+        },
+        {
+            "column": "DISTANCE",
+            "data_type": "double",
+            "nullable": false
+        },
+        {
+            "column": "departure_hour",
+            "data_type": "int32",
+            "nullable": false
+        },
+        {
+            "column": "IS_DISRUPTED",
+            "data_type": "int8",
+            "nullable": false
+        },
+        {
+            "column": "model_probability",
+            "data_type": "double",
+            "nullable": false
+        },
+        {
+            "column": "model_prediction",
+            "data_type": "int8",
+            "nullable": false
+        },
+        {
+            "column": "constant_probability",
+            "data_type": "double",
+            "nullable": false
+        },
+        {
+            "column": "route_probability",
+            "data_type": "double",
+            "nullable": false
+        }
+    ],
+    "baseline_configuration": {
+        "constant_probability": 0.2277901458051755,
+        "constant_probability_source": "frozen_final_eligible_training_prevalence",
+        "route_mapping_categories": 8600,
+        "route_fallback_probability": 0.20735487357870783,
+        "historical_cutoff_exclusive": "2024-11-01",
+        "historical_reference_date": "2025-01-01",
+        "smoothing_alpha": 100.0,
+        "uses_test_outcomes": false,
+        "route_computation_dtype": "float32",
+        "route_storage_dtype": "float64",
+        "notebook_04_methodology_verified": true
+    },
+    "storage": {
+        "format": "parquet",
+        "compression": "zstd",
+        "partitioning": "year/month",
+        "total_size_bytes": 108750161
+    },
+    "partitions": [
+        {
+            "year": 2025,
+            "month": 1,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=01/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=01/flights.parquet",
+            "observations": 539747,
+            "size_bytes": 8430240,
+            "prediction_sha256": "b5e06f8a1c8a8915670bbcf0bebfa9cd9520ec9b4657f3aa082883f4ea02f970",
+            "source_sha256": "4a9e032edf918376830e1965135a4801e5561758f8e5e059e4f7f481ff652ad4",
+            "validation_passed": true
+        },
+        {
+            "year": 2025,
+            "month": 2,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=02/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=02/flights.parquet",
+            "observations": 504884,
+            "size_bytes": 7577002,
+            "prediction_sha256": "1d9a9fd9bfb2bcbbf3fbdb8c4a77de512b1d8683f2268baaf6d12e8a486e4803",
+            "source_sha256": "790b1e3650b896183779d82b2606f920660b8ea330204d4bf4c802c59e1a8aed",
+            "validation_passed": true
+        },
+        {
+            "year": 2025,
+            "month": 3,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=03/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=03/flights.parquet",
+            "observations": 600872,
+            "size_bytes": 9351601,
+            "prediction_sha256": "01e7a1cbbcccc8284d3f7fdd14d63ce966b891a508ce5bb8da1044ba16636a93",
+            "source_sha256": "ebaf4c5371030dea4256587444e77515df6ae250d37114922d1c9c9255af2392",
+            "validation_passed": true
+        },
+        {
+            "year": 2025,
+            "month": 4,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=04/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=04/flights.parquet",
+            "observations": 583950,
+            "size_bytes": 9092519,
+            "prediction_sha256": "b9535d551f2faf46a45b6b3dcef6e662e76e31e12a19a41aa888648a5429073e",
+            "source_sha256": "ba67ad60fb2a782110c52301e1bd20b4eb20d5ddee8c9d55d95296166a6d49f9",
+            "validation_passed": true
+        },
+        {
+            "year": 2025,
+            "month": 5,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=05/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=05/flights.parquet",
+            "observations": 605648,
+            "size_bytes": 9435540,
+            "prediction_sha256": "bfda63bfff12bf71c114ed6d2fc0ccf837d76de36c07332bf44b92654ad53c3d",
+            "source_sha256": "fbcc98f05f81147b0f26a1b5ae0a97cb7c99928fdf9493e7b4566ca33e2dc52b",
+            "validation_passed": true
+        },
+        {
+            "year": 2025,
+            "month": 6,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=06/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=06/flights.parquet",
+            "observations": 611575,
+            "size_bytes": 9535035,
+            "prediction_sha256": "101ebaaf485c068f45a205bc94bf84b188bd7dc3164db1f532560dce1f437eb7",
+            "source_sha256": "b0bdbc65b5df0c35dfb009059e57396da3c23079c485026c55a7cbdd89c5cf1b",
+            "validation_passed": true
+        },
+        {
+            "year": 2025,
+            "month": 7,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=07/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=07/flights.parquet",
+            "observations": 631428,
+            "size_bytes": 9823063,
+            "prediction_sha256": "f2105e9ca4d1a6b6b65b01d58a6de81f985b06fcfaa057d23bdccb896f79d66a",
+            "source_sha256": "8fb8e6de73ec8dbd80e558a0014a56759a803460855e5e66a92f5226a0b910df",
+            "validation_passed": true
+        },
+        {
+            "year": 2025,
+            "month": 8,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=08/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=08/flights.parquet",
+            "observations": 602378,
+            "size_bytes": 9404129,
+            "prediction_sha256": "a196680c0a87da488b3fde58357d4c17ef0653529e06aa19fe03914056ed9ec2",
+            "source_sha256": "af40463b52fafbbdd9804a6487874ba787564388419162664895fce57f307f48",
+            "validation_passed": true
+        },
+        {
+            "year": 2025,
+            "month": 9,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=09/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=09/flights.parquet",
+            "observations": 562438,
+            "size_bytes": 8747112,
+            "prediction_sha256": "09cdc6c2a30a4a1dae4806dc3e135835db068b980ed7f224b14fc6474d7426fb",
+            "source_sha256": "13958e979ddca76d89e5201d98f8b5d52c7179e8f2e2fef04358daf931125e0e",
+            "validation_passed": true
+        },
+        {
+            "year": 2025,
+            "month": 10,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=10/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=10/flights.parquet",
+            "observations": 605844,
+            "size_bytes": 9388762,
+            "prediction_sha256": "3f93ee0d1bd8821f2dc2f2e4dcf7d6d6c4952d639002cd9dc30b8f1366d48384",
+            "source_sha256": "b90b86ecdac5fce4738a68e3ce0bd6607d71b1c9735df88e471f497374296f33",
+            "validation_passed": true
+        },
+        {
+            "year": 2025,
+            "month": 11,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=11/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=11/flights.parquet",
+            "observations": 570550,
+            "size_bytes": 8873014,
+            "prediction_sha256": "c8ee271829e925ffbc8eeaf36b171ab120d7bdbd0f40bcb1af48db87d52afe19",
+            "source_sha256": "ca7dbce920d4dbb4d4bf1798ffd23ff189ba244db6e4fde8b9ee3356bac8567c",
+            "validation_passed": true
+        },
+        {
+            "year": 2025,
+            "month": 12,
+            "prediction_file": "artifacts/final_evaluation/predictions/year=2025/month=12/predictions.parquet",
+            "source_feature_file": "data/processed/test_features/year=2025/month=12/flights.parquet",
+            "observations": 582304,
+            "size_bytes": 9092144,
+            "prediction_sha256": "64c023c4d341e3ea57c82174434aa13586caa00d38bc0392701959fe6c269d43",
+            "source_sha256": "f338db0e5b7c0fbf5aba8a891a6e1a382a0f11030fe84470aa92e29bb05fa3e5",
+            "validation_passed": true
+        }
+    ],
+    "validation": {
+        "checks_passed": 18,
+        "total_checks": 18,
+        "all_checks_passed": true,
+        "model_artifact_verified": true,
+        "prediction_artifacts_verified": true,
+        "source_artifacts_verified": true,
+        "population_reconciled": true
+    },
+    "status": {
+        "predictions_generated": true,
+        "predictions_validated": true,
+        "ready_for_performance_evaluation": true,
+        "performance_evaluation_completed": false
+    }
+}

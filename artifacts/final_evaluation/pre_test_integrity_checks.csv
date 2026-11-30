@@ -1,0 +1,9 @@
+check,passed
+Final model frozen,True
+Artifact reload previously verified,True
+Frozen artifact checksum unchanged,True
+Correct independent test year,True
+Complete test population selected,True
+Classification threshold unchanged,True
+Evaluation restrictions preserved,True
+Verified reloaded model remains active,True

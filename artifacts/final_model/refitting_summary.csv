@@ -1,0 +1,18 @@
+component,value
+Model,random_forest
+Configuration,RF-01
+Nominal training start,2024-01-01
+Nominal training end (exclusive),2025-01-01
+Eligible training start,2024-01-01
+Eligible training end (exclusive),2024-11-01
+Nominal training months,12
+Eligible training months,10
+Training sample fraction,1.0
+Historical start,2018-01-01
+Historical cutoff (exclusive),2024-11-01
+Historical reference date,2025-01-01
+Historical months,82
+Independent test start,2025-01-01
+Independent test end (exclusive),2026-01-01
+Number of model features,19
+Classification threshold,0.2517319457

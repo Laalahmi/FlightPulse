@@ -1,0 +1,19 @@
+check,passed
+Correct selected hyperparameters,True
+Correct nominal training window,True
+Correct eligible training start,True
+Correct eligible training end,True
+Correct number of training partitions,True
+Full eligible training population retained,True
+Training population is non-empty,True
+Both target classes present,True
+Correct historical cutoff,True
+Correct historical partition count,True
+Correct historical population,True
+Correct historical disruption count,True
+Correct feature schema size,True
+Frozen threshold recovered correctly,True
+Training ends before independent testing,True
+Historical cutoff precedes testing,True
+No 2025 partitions in training data,True
+No 2025 partitions in historical data,True

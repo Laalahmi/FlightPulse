@@ -1,0 +1,20 @@
+check,passed
+Correct eligible training period,True
+Correct eligible training partition count,True
+Correct January 2024 historical cutoff,True
+Correct January 2025 historical cutoff,True
+Previous historical population reproduced,True
+Final historical population reproduced,True
+Final historical disruption count reproduced,True
+Historical mappings match Notebook 04,True
+Duration cleaning boundaries respected,True
+Unseen categories use global historical rate,True
+Correct feature count and ordering,True
+No missing transformed feature values,True
+All transformed feature values finite,True
+All model features use float32,True
+Target values are binary,True
+Historical rates within valid range,True
+Exactly one active season indicator per flight,True
+Feature and target row counts consistent,True
+Random Forest preprocessing applies no scaling,True

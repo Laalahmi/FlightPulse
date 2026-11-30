@@ -1,0 +1,10 @@
+check,passed
+All three prediction approaches evaluated,True
+Complete test population evaluated,True
+Identical disruption population evaluated,True
+All probability metrics finite,True
+All probability metrics within valid bounds,True
+Constant baseline AP equals test prevalence,True
+Constant baseline ROC-AUC equals 0.5,True
+Constant baseline Brier Score analytically verified,True
+Frozen model artifact unchanged,True

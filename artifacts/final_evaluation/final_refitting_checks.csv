@@ -1,0 +1,16 @@
+check,passed
+Eligible training boundaries consistent,True
+Correct eligible training partition count,True
+Correct historical partition count,True
+Complete eligible training population selected,True
+Training disruption count consistent,True
+Training prevalence consistent,True
+Training flight dates within eligible period,True
+Historical cutoff consistent with availability buffer,True
+Historical population consistent,True
+Historical disruption count consistent,True
+Full eligible training population retained,True
+Month-specific training encoding retained,True
+Fixed-reference test encoding retained,True
+Independent test boundaries consistent,True
+No training or historical overlap with test period,True

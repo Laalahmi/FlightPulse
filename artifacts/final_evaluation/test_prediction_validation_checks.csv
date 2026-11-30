@@ -1,0 +1,19 @@
+check,passed
+All twelve monthly prediction artifacts verified,True
+All prediction checksums valid,True
+All source checksums valid,True
+All physical prediction schemas valid,True
+All persisted monthly row counts valid,True
+All frozen model references valid,True
+Frozen classification threshold preserved,True
+Previous monthly validations passed,True
+Complete annual population preserved,True
+All monthly populations reconciled,True
+Complete disruption population preserved,True
+Complete non-disruption population preserved,True
+No invalid target values,True
+All observations belong to the test period,True
+Temporal metadata consistent,True
+Logical evaluation schema correct,True
+Frozen model artifact unchanged,True
+Independent performance evaluation not yet performed,True

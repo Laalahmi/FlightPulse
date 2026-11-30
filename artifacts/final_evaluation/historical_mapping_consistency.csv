@@ -1,0 +1,5 @@
+feature,same_categories,max_absolute_difference,passed
+OP_UNIQUE_CARRIER,True,0.0,True
+ORIGIN,True,0.0,True
+DEST,True,0.0,True
+route,True,0.0,True

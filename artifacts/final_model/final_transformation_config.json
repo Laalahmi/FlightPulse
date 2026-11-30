@@ -1,0 +1,117 @@
+{
+    "raw_model_features": [
+        "DISTANCE",
+        "CRS_ELAPSED_TIME",
+        "departure_hour",
+        "arrival_hour",
+        "day_of_week",
+        "month_of_year",
+        "is_weekend",
+        "departure_time_sin",
+        "departure_time_cos",
+        "arrival_time_sin",
+        "arrival_time_cos",
+        "OP_UNIQUE_CARRIER",
+        "ORIGIN",
+        "DEST",
+        "route",
+        "season"
+    ],
+    "numerical_features": [
+        "DISTANCE",
+        "CRS_ELAPSED_TIME",
+        "departure_hour",
+        "arrival_hour",
+        "day_of_week",
+        "month_of_year",
+        "is_weekend",
+        "departure_time_sin",
+        "departure_time_cos",
+        "arrival_time_sin",
+        "arrival_time_cos"
+    ],
+    "categorical_features": [
+        "OP_UNIQUE_CARRIER",
+        "ORIGIN",
+        "DEST",
+        "route",
+        "season"
+    ],
+    "historical_rate_features": {
+        "OP_UNIQUE_CARRIER": "carrier_disruption_rate",
+        "ORIGIN": "origin_disruption_rate",
+        "DEST": "destination_disruption_rate",
+        "route": "route_disruption_rate"
+    },
+    "historical_encoded_columns": [
+        "carrier_disruption_rate",
+        "origin_disruption_rate",
+        "destination_disruption_rate",
+        "route_disruption_rate"
+    ],
+    "one_hot_features": {
+        "season": [
+            "winter",
+            "spring",
+            "summer",
+            "fall"
+        ]
+    },
+    "one_hot_encoded_columns": [
+        "season_winter",
+        "season_spring",
+        "season_summer",
+        "season_fall"
+    ],
+    "binary_features": [
+        "is_weekend",
+        "season_winter",
+        "season_spring",
+        "season_summer",
+        "season_fall"
+    ],
+    "final_feature_names": [
+        "DISTANCE",
+        "CRS_ELAPSED_TIME",
+        "departure_hour",
+        "arrival_hour",
+        "day_of_week",
+        "month_of_year",
+        "is_weekend",
+        "departure_time_sin",
+        "departure_time_cos",
+        "arrival_time_sin",
+        "arrival_time_cos",
+        "carrier_disruption_rate",
+        "origin_disruption_rate",
+        "destination_disruption_rate",
+        "route_disruption_rate",
+        "season_winter",
+        "season_spring",
+        "season_summer",
+        "season_fall"
+    ],
+    "duration_imputation": {
+        "feature": "CRS_ELAPSED_TIME",
+        "minimum_valid_duration": 10,
+        "maximum_valid_duration": 720,
+        "strategy": "median",
+        "fitted_median": 130.0
+    },
+    "historical_encoding": {
+        "method": "smoothed_disruption_rate",
+        "smoothing_alpha": 100.0,
+        "availability_buffer_months": 2,
+        "training_policy": "month_specific",
+        "inference_policy": "fixed_reference",
+        "unseen_category_strategy": "global_historical_rate",
+        "global_historical_rate": 0.20735487357870783,
+        "historical_reference_date": "2025-01-01",
+        "historical_cutoff_exclusive": "2024-11-01"
+    },
+    "feature_scaling": null,
+    "feature_dtype": "float32",
+    "target_dtype": "int8",
+    "target": "IS_DISRUPTED",
+    "positive_class": 1
+}

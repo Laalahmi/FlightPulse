@@ -1,0 +1,18 @@
+check,passed
+All artifact components available,True
+Fitted model verification passed,True
+Correct model configuration,True
+All fitted estimators retained,True
+Correct feature schema retained,True
+Fitted duration median retained,True
+No feature scaling introduced,True
+All historical mappings retained,True
+Correct historical reference date,True
+Correct historical cutoff,True
+Correct historical population,True
+Historical global rate preserved,True
+Frozen classification threshold retained,True
+Complete training population recorded,True
+Training completion recorded,True
+Independent test population remains unused,True
+Environment metadata available,True

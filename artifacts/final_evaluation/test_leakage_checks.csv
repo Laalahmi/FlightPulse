@@ -1,0 +1,11 @@
+check,passed
+Only authorized intermediate columns present,True
+All raw predictors available,True
+Target excluded from raw predictors,True
+Target excluded from final model features,True
+No forbidden final model features,True
+No duplicate final model features,True
+Frozen feature order preserved,True
+Frozen historical cutoff precedes test period,True
+Historical reference matches test start,True
+Independent test not used for model training,True

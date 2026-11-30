@@ -1,0 +1,9 @@
+component,value
+Raw observations,7001619.0
+Excluded unresolved observations,1.0
+Retained observations,7001618.0
+Exclusion percentage,1.4282410968091809e-05
+Retention percentage,99.99998571758904
+Cleaned monthly partitions,12.0
+Total Parquet size (MiB),261.0038146972656
+Monthly processing time (seconds),523.8800000000001

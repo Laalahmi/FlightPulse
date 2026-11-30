@@ -1,0 +1,13 @@
+filename,column_count,missing_columns,unexpected_columns,duplicate_columns,empty_column_names,column_order_identical,schema_identical
+2025_01.csv,109,0,0,0,0,True,True
+2025_02.csv,109,0,0,0,0,True,True
+2025_03.csv,109,0,0,0,0,True,True
+2025_04.csv,109,0,0,0,0,True,True
+2025_05.csv,109,0,0,0,0,True,True
+2025_06.csv,109,0,0,0,0,True,True
+2025_07.csv,109,0,0,0,0,True,True
+2025_08.csv,109,0,0,0,0,True,True
+2025_09.csv,109,0,0,0,0,True,True
+2025_10.csv,109,0,0,0,0,True,True
+2025_11.csv,109,0,0,0,0,True,True
+2025_12.csv,109,0,0,0,0,True,True

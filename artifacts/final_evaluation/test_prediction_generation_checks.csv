@@ -1,0 +1,21 @@
+check,passed
+All twelve prediction partitions available,True
+All prediction files exist,True
+Complete eligible population predicted,True
+All monthly populations preserved,True
+All physical prediction schemas valid,True
+No invalid model probabilities,True
+No invalid constant baseline probabilities,True
+No invalid route baseline probabilities,True
+No invalid classification decisions,True
+Frozen threshold applied consistently,True
+Constant baseline applied consistently,True
+Historical route baseline applied consistently,True
+Unseen route population reconciled,True
+No unmatched source metadata records,True
+No unmatched prediction metadata records,True
+Complete disruption population preserved,True
+Complete non-disruption population preserved,True
+All monthly prediction validations passed,True
+All predictions reference the frozen model,True
+Frozen model artifact unchanged,True

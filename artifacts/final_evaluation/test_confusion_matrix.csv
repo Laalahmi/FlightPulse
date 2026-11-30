@@ -1,0 +1,2 @@
+model,classification_threshold,observations,true_negatives,false_positives,false_negatives,true_positives
+Random Forest,0.2517319457498715,7001618,3931791,1413055,894710,762062

@@ -1,0 +1,3 @@
+criterion,achieved
+Random Forest outperforms constant baseline in AP,True
+Random Forest outperforms historical route in AP,True

@@ -1,0 +1,2 @@
+model,configuration_id,training_observations,training_features,training_sample_fraction,fitted_estimators,training_seconds,training_minutes,initial_memory_mib,peak_memory_mib,additional_memory_mib,final_memory_mib,initial_available_ram_gib,minimum_available_ram_gib,checkpoint_size_mib,checkpoint_seconds
+random_forest,RF-01,5913096,19,1.0,100,1983.1651906000043,33.05275317666674,758.81640625,1877.95703125,1119.140625,610.80078125,3.5990943908691406,1.1367378234863281,204.7940330505371,0.7904063999885693

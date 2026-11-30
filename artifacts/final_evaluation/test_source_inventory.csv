@@ -1,0 +1,13 @@
+year,month,filename,path,exists,size_bytes,size_mib,nonempty
+2025,1,2025_01.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_01.csv,True,203612765,194.18026447296143,True
+2025,2,2025_02.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_02.csv,True,191235088,182.37599182128906,True
+2025,3,2025_03.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_03.csv,True,227590865,217.04756259918213,True
+2025,4,2025_04.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_04.csv,True,221277209,211.0263910293579,True
+2025,5,2025_05.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_05.csv,True,229936367,219.28440761566162,True
+2025,6,2025_06.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_06.csv,True,232571536,221.79750061035156,True
+2025,7,2025_07.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_07.csv,True,239902637,228.78898334503174,True
+2025,8,2025_08.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_08.csv,True,228538924,217.95170211791992,True
+2025,9,2025_09.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_09.csv,True,212848603,202.9882459640503,True
+2025,10,2025_10.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_10.csv,True,230913664,220.2164306640625,True
+2025,11,2025_11.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_11.csv,True,216823930,206.7794132232666,True
+2025,12,2025_12.csv,D:\Mun\Practical Machine Learning\FlightPulse\data\raw\2025_12.csv,True,222425447,212.1214361190796,True

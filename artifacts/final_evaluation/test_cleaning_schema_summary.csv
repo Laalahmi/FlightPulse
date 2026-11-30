@@ -1,0 +1,8 @@
+component,value
+Original columns,109
+Redundant columns removed,11
+Empty columns removed,16
+Retained source columns,82
+Constructed target columns,1
+Final Parquet columns,83
+Chunk size,100000

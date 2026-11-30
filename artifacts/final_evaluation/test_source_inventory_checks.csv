@@ -1,0 +1,14 @@
+check,passed
+Pre-test model integrity verified,True
+Correct number of monthly source files,True
+All monthly source files exist,True
+All monthly source files nonempty,True
+All source files belong to 2025,True
+All twelve months represented,True
+No duplicate source paths,True
+All source schemas identical,True
+Correct source column count,True
+No malformed source records,True
+No empty source records,True
+Every month contains flight observations,True
+Population count reconciled,True

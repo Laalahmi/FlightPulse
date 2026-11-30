@@ -1,0 +1,11 @@
+component,value
+Selected model,random_forest
+Configuration ID,RF-01
+Nominal training window,12
+Classification threshold,0.2517319457
+False-positive cost,1.0
+False-negative cost,3.0
+Cost ratio (FN:FP),3.0
+Historical smoothing alpha,100.0
+Historical availability buffer,2
+Threshold frozen,True

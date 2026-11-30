@@ -1,0 +1,43 @@
+{
+    "project": "FlightPulse",
+    "artifact_version": "1.0.0",
+    "artifact_created_at_utc": "2026-11-27T06:19:04.770505+00:00",
+    "model_name": "random_forest",
+    "configuration_id": "RF-01",
+    "prediction_horizon_hours": 3,
+    "target_definition": "Arrival delay of at least 15 minutes, cancellation, or diversion",
+    "nominal_training_window_months": 12,
+    "training_start": "2024-01-01",
+    "training_end_exclusive": "2024-11-01",
+    "training_partitions": 10,
+    "training_rows": 5913096,
+    "training_disruptions": 1346945,
+    "training_non_disruptions": 4566151,
+    "training_prevalence": 0.2277901458051755,
+    "training_sample_fraction": 1.0,
+    "historical_start": "2018-01-01",
+    "historical_cutoff_exclusive": "2024-11-01",
+    "historical_reference_date": "2025-01-01",
+    "historical_rows": 44801749,
+    "historical_disruptions": 9289861,
+    "historical_global_rate": 0.20735487357870783,
+    "training_statistics": {
+        "training_seconds": 1983.1651906000043,
+        "training_minutes": 33.05275317666674,
+        "initial_memory_mib": 758.81640625,
+        "peak_memory_mib": 1877.95703125,
+        "additional_memory_mib": 1119.140625,
+        "final_memory_mib": 610.80078125,
+        "initial_available_ram_gib": 3.5990943908691406,
+        "minimum_available_ram_gib": 1.1367378234863281
+    },
+    "forest_structure": {
+        "fitted_estimators": 100,
+        "maximum_depth": 15,
+        "total_nodes": 2683738,
+        "total_leaves": 1341919
+    },
+    "model_training_completed": true,
+    "independent_test_year": 2025,
+    "independent_test_used": false
+}

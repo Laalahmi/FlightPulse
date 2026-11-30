@@ -1,0 +1,6 @@
+feature,invalid_observations,passed
+is_weekend,0,True
+season_winter,0,True
+season_spring,0,True
+season_summer,0,True
+season_fall,0,True

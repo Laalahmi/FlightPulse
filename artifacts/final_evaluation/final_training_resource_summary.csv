@@ -1,0 +1,9 @@
+component,value
+Total system RAM (GiB),15.88
+Available system RAM (GiB),3.7
+System memory utilization (%),76.7
+Python process memory (MiB),768.96
+Training matrix memory (MiB),434.22
+Logical CPU cores,4.0
+Model parallel jobs,2.0
+Training observations,5913096.0

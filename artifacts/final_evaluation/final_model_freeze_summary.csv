@@ -1,0 +1,14 @@
+component,value
+Selected model,random_forest
+Configuration,RF-01
+Training observations,5913096
+Model features,19
+Historical observations,44801749
+Frozen classification threshold,0.2517319457498715
+Model artifact size (MiB),204.9662
+Artifact SHA-256,4e93e92a93158e1b28f3772f4323218e8c05b2ba0c4d4d638f2092d744110a97
+Freeze readiness checks passed,18
+Freeze persistence checks passed,6
+Model frozen,True
+Independent test year,2025
+Independent test accessed,False

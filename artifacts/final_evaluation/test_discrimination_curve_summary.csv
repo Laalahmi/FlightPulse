@@ -1,0 +1,4 @@
+model,observations,original_pr_points,retained_pr_points,original_roc_points,retained_roc_points,calculation_seconds
+Constant probability,7001618,2,2,2,2,8.57668289996218
+Historical route,7001618,6480,5000,6480,5000,14.364843099960126
+Random Forest,7001618,2821297,5000,2467416,5000,17.989851300022565

@@ -1,0 +1,4 @@
+metric,calculated,expected,absolute_difference,passed
+Average Precision,0.23662701964031743,0.23662701964031743,0.0,True
+ROC-AUC,0.5,0.5,0.0,True
+Brier Score,0.18071276355563645,0.18071276355563645,0.0,True

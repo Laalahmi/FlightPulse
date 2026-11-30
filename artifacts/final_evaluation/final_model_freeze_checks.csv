@@ -1,0 +1,19 @@
+check,passed
+Final model training completed,True
+Fitted model verification passed,True
+Complete artifact persistence verified,True
+Artifact reload verification passed,True
+Verified reloaded model is active,True
+Preprocessing exactly reproduced,True
+Probability reproducibility verified,True
+Zero classification mismatches,True
+Frozen hyperparameters preserved,True
+Ordered feature schema preserved,True
+Frozen threshold preserved,True
+Historical reference precedes or equals test start,True
+Historical cutoff precedes test start,True
+Training period respects historical cutoff,True
+Independent test population remains unused,True
+All evaluation restrictions enforced by protocol,True
+Complete test population selected,True
+Valid SHA-256 checksum generated,True

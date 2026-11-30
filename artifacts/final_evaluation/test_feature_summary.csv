@@ -1,0 +1,15 @@
+component,value
+Cleaned input observations,7001618.0
+Generated feature observations,7001618.0
+Observations lost,0.0
+Monthly feature partitions,12.0
+Reused partitions,9.0
+Newly generated partitions,3.0
+Output columns,20.0
+Missing scheduled durations,7.0
+Missing departure hours,0.0
+Missing arrival hours,0.0
+Missing routes,0.0
+Invalid temporal metadata,0.0
+Total feature storage (MiB),90.31779193878174
+Current materialization time (seconds),15.56940019998001

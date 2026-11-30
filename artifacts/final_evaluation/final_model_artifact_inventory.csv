@@ -1,0 +1,16 @@
+component,object_type,available
+artifact_version,str,True
+model_name,str,True
+configuration_id,str,True
+model,RandomForestClassifier,True
+hyperparameters,dict,True
+common_preprocessor,dict,True
+model_preprocessor,dict,True
+historical_mapping,dict,True
+feature_names,list,True
+transformation_config,dict,True
+classification_threshold,float,True
+decision_policy,dict,True
+refit_configuration,dict,True
+training_metadata,dict,True
+environment_metadata,dict,True

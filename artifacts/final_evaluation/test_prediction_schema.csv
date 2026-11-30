@@ -1,0 +1,15 @@
+position,column,data_type,nullable
+1,FL_DATE,timestamp[us],False
+2,year,int64,False
+3,month,string,False
+4,OP_UNIQUE_CARRIER,string,False
+5,ORIGIN,string,False
+6,DEST,string,False
+7,route,string,False
+8,DISTANCE,double,False
+9,departure_hour,int32,False
+10,IS_DISRUPTED,int8,False
+11,model_probability,double,False
+12,model_prediction,int8,False
+13,constant_probability,double,False
+14,route_probability,double,False

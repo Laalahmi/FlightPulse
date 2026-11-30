@@ -1,0 +1,9 @@
+operation,permitted
+Model selection,False
+Model retraining,False
+Hyperparameter optimization,False
+Preprocessing refitting,False
+Historical mapping updates,False
+Probability calibration fitting,False
+Threshold adjustment,False
+Test outcomes for feature construction,False

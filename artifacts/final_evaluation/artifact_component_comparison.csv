@@ -1,0 +1,8 @@
+component,identical
+Artifact component names,True
+Artifact version,True
+Model family,True
+Fitted estimator count,True
+Model hyperparameters,True
+Fitted feature names,True
+Target classes,True

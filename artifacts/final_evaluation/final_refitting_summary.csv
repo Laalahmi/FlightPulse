@@ -1,0 +1,21 @@
+component,value
+Selected model,random_forest
+Configuration ID,RF-01
+Nominal training window (months),12
+Eligible training window (months),10
+Training start,2024-01-01
+Training end (exclusive),2024-11-01
+Training observations,5913096
+Training disruptions,1346945
+Training prevalence,0.227790
+Training fraction,1.0
+Historical observations,44801749
+Historical prevalence,0.207355
+Historical cutoff (exclusive),2024-11-01
+Historical reference,2025-01-01
+Training encoding policy,month_specific
+Test encoding policy,fixed_reference
+Feature count,19
+Frozen classification threshold,0.2517319457
+Test start,2025-01-01
+Test end (exclusive),2026-01-01

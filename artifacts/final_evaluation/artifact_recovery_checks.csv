@@ -1,0 +1,23 @@
+check,passed
+All required artifacts available,True
+Correct selected model,True
+Correct selected configuration,True
+Hyperparameters consistent across artifacts,True
+Correct nominal training window,True
+Exact threshold consistent across artifacts,True
+Classification threshold frozen,True
+Test threshold adjustment prohibited,True
+Correct classification cost ratio,True
+Correct historical smoothing alpha,True
+Correct historical availability buffer,True
+Correct feature count and ordering,True
+All historical statistics groups recovered,True
+Complete historical month coverage,True
+Complete historical flight count,True
+Complete historical disruption count,True
+Eligible historical month count,True
+Eligible historical flight count,True
+Eligible historical disruption count,True
+Valid historical disruption counts,True
+No 2025 historical observations,True
+Independent test population remains unused,True

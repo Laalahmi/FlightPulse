@@ -1,0 +1,15 @@
+check,passed
+All three prediction approaches evaluated,True
+Complete test population preserved,True
+Complete disruption population preserved,True
+Population fractions sum to one,True
+All calibration probabilities valid,True
+Probability bin membership valid,True
+All calibration bins contain observations,True
+ECE greater than or equal to absolute global bias,True
+MCE greater than or equal to ECE,True
+Constant baseline occupies one probability bin,True
+Constant baseline global bias verified,True
+Constant baseline ECE and MCE verified,True
+Frozen model artifact unchanged,True
+Calibration figure successfully persisted,True

@@ -1,0 +1,44 @@
+{
+    "test_year": 2025,
+    "test_start": "2025-01-01",
+    "test_end_exclusive": "2026-01-01",
+    "test_sample_fraction": 1.0,
+    "evaluation_population": "Complete eligible independent test population",
+    "prediction_horizon_hours": 3,
+    "primary_metric": "average_precision",
+    "secondary_probability_metrics": [
+        "roc_auc",
+        "brier_score"
+    ],
+    "classification_metrics": [
+        "precision",
+        "recall",
+        "f1_score",
+        "accuracy",
+        "balanced_accuracy",
+        "confusion_matrix"
+    ],
+    "diagnostic_analyses": [
+        "precision_recall_curve",
+        "roc_curve",
+        "calibration_curve",
+        "temporal_performance",
+        "subgroup_performance"
+    ],
+    "baseline_comparisons": [
+        "constant_probability",
+        "historical_route_disruption_rate"
+    ],
+    "classification_threshold": 0.2517319457498715,
+    "false_positive_cost": 1.0,
+    "false_negative_cost": 3.0,
+    "historical_encoding_policy": "fixed_reference",
+    "allow_model_selection": false,
+    "allow_model_retraining": false,
+    "allow_hyperparameter_optimization": false,
+    "allow_preprocessing_refitting": false,
+    "allow_historical_mapping_updates": false,
+    "allow_probability_calibration_fitting": false,
+    "allow_threshold_adjustment": false,
+    "allow_test_outcomes_for_feature_construction": false
+}

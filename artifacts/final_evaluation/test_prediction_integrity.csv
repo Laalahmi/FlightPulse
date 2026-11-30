@@ -1,0 +1,13 @@
+year,month,observations,columns,prediction_checksum_valid,source_checksum_valid,schema_valid,row_count_valid,model_reference_valid,threshold_valid,previous_validation_passed,passed
+2025,1,539747,14,True,True,True,True,True,True,True,True
+2025,2,504884,14,True,True,True,True,True,True,True,True
+2025,3,600872,14,True,True,True,True,True,True,True,True
+2025,4,583950,14,True,True,True,True,True,True,True,True
+2025,5,605648,14,True,True,True,True,True,True,True,True
+2025,6,611575,14,True,True,True,True,True,True,True,True
+2025,7,631428,14,True,True,True,True,True,True,True,True
+2025,8,602378,14,True,True,True,True,True,True,True,True
+2025,9,562438,14,True,True,True,True,True,True,True,True
+2025,10,605844,14,True,True,True,True,True,True,True,True
+2025,11,570550,14,True,True,True,True,True,True,True,True
+2025,12,582304,14,True,True,True,True,True,True,True,True

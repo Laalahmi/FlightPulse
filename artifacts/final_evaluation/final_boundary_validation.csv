@@ -1,0 +1,15 @@
+feature,lower_bound,upper_bound,invalid_observations,passed
+CRS_ELAPSED_TIME,10,720.0,0,True
+departure_hour,0,23.0,0,True
+arrival_hour,0,23.0,0,True
+day_of_week,0,6.0,0,True
+month_of_year,1,10.0,0,True
+departure_time_sin,-1,1.0,0,True
+departure_time_cos,-1,1.0,0,True
+arrival_time_sin,-1,1.0,0,True
+arrival_time_cos,-1,1.0,0,True
+carrier_disruption_rate,0,1.0,0,True
+origin_disruption_rate,0,1.0,0,True
+destination_disruption_rate,0,1.0,0,True
+route_disruption_rate,0,1.0,0,True
+DISTANCE,> 0,,0,True

@@ -1,0 +1,13 @@
+file,rows,columns,schema_valid,row_count_valid,invalid_targets,inconsistent_targets,invalid_dates,disruption_count_valid
+2025_01.csv,539747,83,True,True,0,0,0,True
+2025_02.csv,504884,83,True,True,0,0,0,True
+2025_03.csv,600872,83,True,True,0,0,0,True
+2025_04.csv,583950,83,True,True,0,0,0,True
+2025_05.csv,605648,83,True,True,0,0,0,True
+2025_06.csv,611575,83,True,True,0,0,0,True
+2025_07.csv,631428,83,True,True,0,0,0,True
+2025_08.csv,602378,83,True,True,0,0,0,True
+2025_09.csv,562438,83,True,True,0,0,0,True
+2025_10.csv,605844,83,True,True,0,0,0,True
+2025_11.csv,570550,83,True,True,0,0,0,True
+2025_12.csv,582304,83,True,True,0,0,0,True

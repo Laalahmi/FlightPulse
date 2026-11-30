@@ -1,0 +1,5 @@
+feature,inconsistent_observations,passed
+season_winter,0,True
+season_spring,0,True
+season_summer,0,True
+season_fall,0,True

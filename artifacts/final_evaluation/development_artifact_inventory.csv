@@ -1,0 +1,7 @@
+artifact,filename,exists,size_mib
+Optimized model configurations,optimized_model_configs.json,True,0.0007181167602539062
+Model optimization selection,optimization_selection.json,True,0.0018749237060546875
+Final classification policy,final_decision_policy.json,True,0.00160980224609375
+Historical encoding configuration,historical_encoding_config.json,True,0.000598907470703125
+Historical monthly statistics,monthly_statistics.parquet,True,2.565876007080078
+Final refitting configuration,final_refit_configuration.json,True,0.0019207000732421875

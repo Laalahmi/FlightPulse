@@ -1,0 +1,21 @@
+check,passed
+Correct fitted model family,True
+All configured estimators fitted,True
+Frozen hyperparameters preserved,True
+Correct fitted feature count,True
+Correct fitted feature names and order,True
+Correct binary class ordering,True
+All trees respect maximum depth,True
+All trees contain valid node counts,True
+All trees contain valid leaf counts,True
+All trees use correct input feature count,True
+Correct probability output dimensions,True
+All predicted probabilities finite,True
+"All predicted probabilities within [0, 1]",True
+Class probabilities sum to one,True
+Disruption probabilities exhibit variation,True
+Frozen classification threshold preserved,True
+Classification threshold boundary behavior valid,True
+Generated classifications are binary,True
+Classification output dimensions valid,True
+Recovery checkpoint exists,True

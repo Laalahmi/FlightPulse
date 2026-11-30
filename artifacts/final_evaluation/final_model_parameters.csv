@@ -1,0 +1,9 @@
+hyperparameter,value
+n_estimators,100
+max_depth,15
+min_samples_leaf,20
+max_features,sqrt
+bootstrap,True
+class_weight,
+n_jobs,2
+random_state,42

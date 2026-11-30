@@ -1,37 +1,73 @@
-# Python
+
+# Python environment and cache
 .venv/
+venv/
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Data
-data/raw/**
-data/interim/**
-data/processed/**
-data/external/**
+# Temporary files
+notebooks/.tmp/
+*.tmp
+*.log
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Credentials and secrets
+.env
+.env.*
+.streamlit/secrets.toml
+kaggle.json
+
+# Datasets and compressed archives
+data/
 *.parquet
 *.csv
 *.zip
+*.7z
+*.gz
+*.rar
 
-# Allow lightweight data-quality reports
-!reports/data_quality/
-!reports/data_quality/*.csv
+# Reports
+reports/
 
-# Models
-models/**
+# Models and intermediate artifacts
+models/
+*.joblib
+*.pkl
+*.pickle
+*.npz
 
-# Environment
-.env
-.env.*
+# Dependency files no longer required
+requirements-lock.txt
+requirements-research.txt
 
-# Local DuckDB databases
-*.duckdb
-*.duckdb.wal
+# Exclude experimental artifacts
+artifacts/*
 
-# IDE
-.vscode/
+# Include final model and metadata
+!artifacts/final_model/
+artifacts/final_model/*
 
-# BTS download logs and error screenshots
-reports/bts_download.log
-reports/bts_error_*.png
+!artifacts/final_model/flightpulse_final_model.joblib
+!artifacts/final_model/*.json
+!artifacts/final_model/*.sha256
+!artifacts/final_model/*.csv
+!artifacts/final_model/requirements-model.txt
+
+# Include final evaluation results
+!artifacts/final_evaluation/
+artifacts/final_evaluation/*
+
+!artifacts/final_evaluation/*.csv
+!artifacts/final_evaluation/*.json
+!artifacts/final_evaluation/figures/
+!artifacts/final_evaluation/figures/*.png
+!artifacts/final_evaluation/figures/*.jpg
+!artifacts/final_evaluation/figures/*.svg

@@ -1,0 +1,15 @@
+component,value
+Training observations,5913096
+Model features,19
+Target observations,5913096
+Feature data type,[dtype('float32')]
+Target data type,int8
+Feature matrix memory (MiB),428.5769
+Target vector memory (MiB),5.6393
+Combined matrix memory (MiB),434.2162
+Construction time (seconds),59.64
+Construction time (minutes),0.99
+Training sample fraction,1.0
+Historical encoding policy,month_specific
+Duration imputation median,130.0
+Feature scaling,None

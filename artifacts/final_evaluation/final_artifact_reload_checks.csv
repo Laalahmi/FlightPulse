@@ -1,0 +1,19 @@
+check,passed
+Artifact successfully reloaded,True
+All artifact components recovered,True
+Model component consistency,True
+Metadata and fitted preprocessing consistency,True
+Correct fitted estimator count,True
+Correct ordered feature schema,True
+Correct target class ordering,True
+Preprocessing output dimensions preserved,True
+Preprocessing outputs identical,True
+Preprocessing maximum difference equals zero,True
+Correct reference sample size,True
+Probability output dimensions preserved,True
+Reloaded probabilities finite,True
+Probability predictions reproduced,True
+Classification predictions reproduced,True
+Zero classification mismatches,True
+Frozen classification threshold preserved,True
+Independent test remains unused,True

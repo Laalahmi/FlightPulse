@@ -1,0 +1,7 @@
+check,passed
+Persisted manifest matches original,True
+Persisted evaluation protocol matches original,True
+Model artifact checksum unchanged,True
+Checksum file matches artifact,True
+Model freeze status persisted,True
+Independent test unused at freeze,True

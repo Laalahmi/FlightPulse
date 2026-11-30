@@ -1,0 +1,13 @@
+check,passed
+Correct model family,True
+Correct configuration ID,True
+Frozen hyperparameters preserved,True
+Correct number of estimators,True
+Correct computational parallelism,True
+Random state preserved,True
+Model has not been fitted,True
+Final training matrix validated,True
+Complete training population available,True
+Correct training feature schema,True
+No class weighting introduced,True
+Frozen classification threshold preserved,True

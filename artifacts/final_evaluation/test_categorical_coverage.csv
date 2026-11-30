@@ -1,0 +1,5 @@
+feature,historical_categories,test_categories,known_test_categories,unseen_test_categories,category_coverage_pct,total_observations,unseen_observations,observation_coverage_pct
+OP_UNIQUE_CARRIER,19,14,14,0,100.0,7001618,0,100.0
+ORIGIN,383,352,346,6,98.29545454545455,7001618,2209,99.9684501496654
+DEST,383,352,346,6,98.29545454545455,7001618,2212,99.96840730242639
+route,8600,6938,6583,355,94.8832516575382,7001618,23182,99.66890510164936

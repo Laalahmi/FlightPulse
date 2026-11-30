@@ -1,0 +1,4 @@
+reference_policy,reference_penalty,frozen_policy_penalty,absolute_penalty_reduction,relative_penalty_reduction_pct
+Never warn,4970316,4097185,873131,17.566911238641566
+Always warn,5344846,4097185,1247661,23.34325441743317
+Default threshold,4877837,4097185,780652,16.00406081630034

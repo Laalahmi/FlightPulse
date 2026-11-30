@@ -1,4 +1,0 @@
-dataset,rows,columns,duplicate_rows,missing_start_dates,missing_end_dates,invalid_date_intervals,earliest_start,latest_start,latest_end
-carrier_decode,2891,13,0,0,605,0,1960-01-01,2026-09-01,2025-12-31
-master_coordinate,20298,32,0,0,6632,0,1950-01-01,2026-08-01,2026-07-31
-world_area_codes,344,16,0,0,296,0,1950-01-01,2012-04-01,2012-03-31

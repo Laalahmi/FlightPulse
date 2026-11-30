@@ -1,0 +1,9 @@
+check,passed
+All outcome combinations verified,True
+Correct positive outcome count,True
+Correct negative outcome count,True
+Clock-time conversion verified,True
+Development sample population reconciled,True
+Correct output column ordering,True
+Physical Arrow schema preserved,True
+No missing or invalid targets,True

@@ -1,0 +1,49 @@
+{
+    "model_name": "random_forest",
+    "configuration_id": "RF-01",
+    "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 15,
+        "min_samples_leaf": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "class_weight": null,
+        "n_jobs": 2,
+        "random_state": 42
+    },
+    "nominal_training_window_months": 12,
+    "classification_threshold": 0.2517319457498715,
+    "theoretical_threshold": 0.25,
+    "decision_rule": "probability >= classification_threshold",
+    "threshold_selection_method": "empirical_classification_cost_minimization",
+    "cost_configuration": {
+        "false_positive_cost": 1.0,
+        "false_negative_cost": 3.0,
+        "false_negative_to_false_positive_ratio": 3.0,
+        "cost_type": "hypothetical_relative_penalties"
+    },
+    "validation_period": {
+        "start": "2024-01-01",
+        "end_exclusive": "2025-01-01"
+    },
+    "validation_metrics": {
+        "validation_rows": 7079081,
+        "true_positives": 783522,
+        "false_positives": 1561451,
+        "false_negatives": 780264,
+        "true_negatives": 3953844,
+        "precision": 0.33412836736286516,
+        "recall": 0.5010417026370616,
+        "specificity": 0.7168871293375966,
+        "f1_score": 0.4009057606263267,
+        "accuracy": 0.6692063560227662,
+        "balanced_accuracy": 0.6089644159873291,
+        "warning_rate": 0.33125387320755334,
+        "total_cost": 3902243.0,
+        "cost_per_flight": 0.5512358171915253
+    },
+    "threshold_frozen": true,
+    "allow_test_threshold_adjustment": false,
+    "final_test_year": 2025,
+    "final_test_used": false
+}

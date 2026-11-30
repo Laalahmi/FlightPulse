@@ -1,0 +1,9 @@
+component,value
+Inference workers,2.0
+Thread limit,2.0
+Test sample fraction,1.0
+Available RAM (GiB),3.021251678466797
+Largest monthly population,631428.0
+Largest monthly feature matrix (MiB),45.76542663574219
+Largest monthly prediction arrays (MiB),15.656593322753906
+Annual prediction arrays (MiB),173.60884475708008

@@ -1,0 +1,10 @@
+component,value
+Verification observations,10000
+Probability values compared,20000
+Bitwise-equivalent probability values,False
+Probabilities equivalent within tolerance,True
+Maximum absolute probability difference,4.440892098500626e-16
+Mean absolute probability difference,3.47874506978485e-17
+Classification mismatches,0
+Classifications identical,True
+Prediction time (seconds),0.49095649999799207

@@ -1,0 +1,20 @@
+position,feature,feature_type
+1,DISTANCE,Numerical
+2,CRS_ELAPSED_TIME,Numerical
+3,departure_hour,Numerical
+4,arrival_hour,Numerical
+5,day_of_week,Numerical
+6,month_of_year,Numerical
+7,is_weekend,Numerical
+8,departure_time_sin,Numerical
+9,departure_time_cos,Numerical
+10,arrival_time_sin,Numerical
+11,arrival_time_cos,Numerical
+12,carrier_disruption_rate,Historical rate
+13,origin_disruption_rate,Historical rate
+14,destination_disruption_rate,Historical rate
+15,route_disruption_rate,Historical rate
+16,season_winter,One-hot encoded
+17,season_spring,One-hot encoded
+18,season_summer,One-hot encoded
+19,season_fall,One-hot encoded

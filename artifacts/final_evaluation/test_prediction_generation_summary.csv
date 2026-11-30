@@ -1,0 +1,14 @@
+component,value
+Predicted observations,7001618.0
+Monthly prediction partitions,12.0
+Newly generated partitions,12.0
+Reused partitions,0.0
+Population coverage (%),100.0
+Preprocessing time (seconds),42.94039700002759
+Model inference time (seconds),133.87218570007826
+Baseline generation time (seconds),8.145553699985612
+Model inference throughput (flights/s),52300.767059156984
+Total prediction storage (MiB),103.71223545074463
+Current execution time (seconds),307.1852191000071
+Current execution time (minutes),5.119753651666785
+Minimum recorded available RAM (GiB),3.425678253173828

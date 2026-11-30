@@ -1,0 +1,12 @@
+component,value
+Artifact filename,flightpulse_final_model.joblib
+Artifact version,1.0.0
+Artifact size (MiB),204.9662
+Serialization time (seconds),0.7504
+Packaged components,15
+Fitted decision trees,100
+Model features,19
+Classification threshold,0.2517319457498715
+Validation checks passed,17
+Reload verification completed,False
+Independent test population used,False

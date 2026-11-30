@@ -1,0 +1,20 @@
+check,passed
+Development feature reproducibility verified,True
+All twelve feature partitions available,True
+All feature files exist,True
+All physical schemas identical,True
+Correct number of output columns,True
+Complete cleaned population preserved,True
+All monthly populations preserved,True
+All monthly disruption counts preserved,True
+No missing routes,True
+No invalid nonmissing durations,True
+No invalid departure hours,True
+No invalid arrival hours,True
+No invalid targets,True
+No invalid temporal metadata,True
+Complete annual disruption population preserved,True
+Complete annual non-disruption population preserved,True
+All twelve unique calendar months represented,True
+Independent feature files separated,True
+Frozen model artifact unchanged,True

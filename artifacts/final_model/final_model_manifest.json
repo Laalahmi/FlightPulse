@@ -1,0 +1,329 @@
+{
+    "project": "FlightPulse",
+    "artifact_version": "1.0.0",
+    "freeze_timestamp_utc": "2026-11-27T06:31:13.541809+00:00",
+    "artifact_filename": "flightpulse_final_model.joblib",
+    "artifact_size_bytes": 214922613,
+    "artifact_sha256": "4e93e92a93158e1b28f3772f4323218e8c05b2ba0c4d4d638f2092d744110a97",
+    "model_name": "random_forest",
+    "configuration_id": "RF-01",
+    "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 15,
+        "min_samples_leaf": 20,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "class_weight": null,
+        "n_jobs": 2,
+        "random_state": 42
+    },
+    "feature_names": [
+        "DISTANCE",
+        "CRS_ELAPSED_TIME",
+        "departure_hour",
+        "arrival_hour",
+        "day_of_week",
+        "month_of_year",
+        "is_weekend",
+        "departure_time_sin",
+        "departure_time_cos",
+        "arrival_time_sin",
+        "arrival_time_cos",
+        "carrier_disruption_rate",
+        "origin_disruption_rate",
+        "destination_disruption_rate",
+        "route_disruption_rate",
+        "season_winter",
+        "season_spring",
+        "season_summer",
+        "season_fall"
+    ],
+    "feature_count": 19,
+    "training_metadata": {
+        "project": "FlightPulse",
+        "artifact_version": "1.0.0",
+        "artifact_created_at_utc": "2026-11-27T06:19:04.770505+00:00",
+        "model_name": "random_forest",
+        "configuration_id": "RF-01",
+        "prediction_horizon_hours": 3,
+        "target_definition": "Arrival delay of at least 15 minutes, cancellation, or diversion",
+        "nominal_training_window_months": 12,
+        "training_start": "2024-01-01",
+        "training_end_exclusive": "2024-11-01",
+        "training_partitions": 10,
+        "training_rows": 5913096,
+        "training_disruptions": 1346945,
+        "training_non_disruptions": 4566151,
+        "training_prevalence": 0.2277901458051755,
+        "training_sample_fraction": 1.0,
+        "historical_start": "2018-01-01",
+        "historical_cutoff_exclusive": "2024-11-01",
+        "historical_reference_date": "2025-01-01",
+        "historical_rows": 44801749,
+        "historical_disruptions": 9289861,
+        "historical_global_rate": 0.20735487357870783,
+        "training_statistics": {
+            "training_seconds": 1983.1651906000043,
+            "training_minutes": 33.05275317666674,
+            "initial_memory_mib": 758.81640625,
+            "peak_memory_mib": 1877.95703125,
+            "additional_memory_mib": 1119.140625,
+            "final_memory_mib": 610.80078125,
+            "initial_available_ram_gib": 3.5990943908691406,
+            "minimum_available_ram_gib": 1.1367378234863281
+        },
+        "forest_structure": {
+            "fitted_estimators": 100,
+            "maximum_depth": 15,
+            "total_nodes": 2683738,
+            "total_leaves": 1341919
+        },
+        "model_training_completed": true,
+        "independent_test_year": 2025,
+        "independent_test_used": false
+    },
+    "transformation_configuration": {
+        "raw_model_features": [
+            "DISTANCE",
+            "CRS_ELAPSED_TIME",
+            "departure_hour",
+            "arrival_hour",
+            "day_of_week",
+            "month_of_year",
+            "is_weekend",
+            "departure_time_sin",
+            "departure_time_cos",
+            "arrival_time_sin",
+            "arrival_time_cos",
+            "OP_UNIQUE_CARRIER",
+            "ORIGIN",
+            "DEST",
+            "route",
+            "season"
+        ],
+        "numerical_features": [
+            "DISTANCE",
+            "CRS_ELAPSED_TIME",
+            "departure_hour",
+            "arrival_hour",
+            "day_of_week",
+            "month_of_year",
+            "is_weekend",
+            "departure_time_sin",
+            "departure_time_cos",
+            "arrival_time_sin",
+            "arrival_time_cos"
+        ],
+        "categorical_features": [
+            "OP_UNIQUE_CARRIER",
+            "ORIGIN",
+            "DEST",
+            "route",
+            "season"
+        ],
+        "historical_rate_features": {
+            "OP_UNIQUE_CARRIER": "carrier_disruption_rate",
+            "ORIGIN": "origin_disruption_rate",
+            "DEST": "destination_disruption_rate",
+            "route": "route_disruption_rate"
+        },
+        "historical_encoded_columns": [
+            "carrier_disruption_rate",
+            "origin_disruption_rate",
+            "destination_disruption_rate",
+            "route_disruption_rate"
+        ],
+        "one_hot_features": {
+            "season": [
+                "winter",
+                "spring",
+                "summer",
+                "fall"
+            ]
+        },
+        "one_hot_encoded_columns": [
+            "season_winter",
+            "season_spring",
+            "season_summer",
+            "season_fall"
+        ],
+        "binary_features": [
+            "is_weekend",
+            "season_winter",
+            "season_spring",
+            "season_summer",
+            "season_fall"
+        ],
+        "final_feature_names": [
+            "DISTANCE",
+            "CRS_ELAPSED_TIME",
+            "departure_hour",
+            "arrival_hour",
+            "day_of_week",
+            "month_of_year",
+            "is_weekend",
+            "departure_time_sin",
+            "departure_time_cos",
+            "arrival_time_sin",
+            "arrival_time_cos",
+            "carrier_disruption_rate",
+            "origin_disruption_rate",
+            "destination_disruption_rate",
+            "route_disruption_rate",
+            "season_winter",
+            "season_spring",
+            "season_summer",
+            "season_fall"
+        ],
+        "duration_imputation": {
+            "feature": "CRS_ELAPSED_TIME",
+            "minimum_valid_duration": 10,
+            "maximum_valid_duration": 720,
+            "strategy": "median",
+            "fitted_median": 130.0
+        },
+        "historical_encoding": {
+            "method": "smoothed_disruption_rate",
+            "smoothing_alpha": 100.0,
+            "availability_buffer_months": 2,
+            "training_policy": "month_specific",
+            "inference_policy": "fixed_reference",
+            "unseen_category_strategy": "global_historical_rate",
+            "global_historical_rate": 0.20735487357870783,
+            "historical_reference_date": "2025-01-01",
+            "historical_cutoff_exclusive": "2024-11-01"
+        },
+        "feature_scaling": null,
+        "feature_dtype": "float32",
+        "target_dtype": "int8",
+        "target": "IS_DISRUPTED",
+        "positive_class": 1
+    },
+    "classification_policy": {
+        "model_name": "random_forest",
+        "configuration_id": "RF-01",
+        "hyperparameters": {
+            "n_estimators": 100,
+            "max_depth": 15,
+            "min_samples_leaf": 20,
+            "max_features": "sqrt",
+            "bootstrap": true,
+            "class_weight": null,
+            "n_jobs": 2,
+            "random_state": 42
+        },
+        "nominal_training_window_months": 12,
+        "classification_threshold": 0.2517319457498715,
+        "theoretical_threshold": 0.25,
+        "decision_rule": "probability >= classification_threshold",
+        "threshold_selection_method": "empirical_classification_cost_minimization",
+        "cost_configuration": {
+            "false_positive_cost": 1.0,
+            "false_negative_cost": 3.0,
+            "false_negative_to_false_positive_ratio": 3.0,
+            "cost_type": "hypothetical_relative_penalties"
+        },
+        "validation_period": {
+            "start": "2024-01-01",
+            "end_exclusive": "2025-01-01"
+        },
+        "validation_metrics": {
+            "validation_rows": 7079081,
+            "true_positives": 783522,
+            "false_positives": 1561451,
+            "false_negatives": 780264,
+            "true_negatives": 3953844,
+            "precision": 0.33412836736286516,
+            "recall": 0.5010417026370616,
+            "specificity": 0.7168871293375966,
+            "f1_score": 0.4009057606263267,
+            "accuracy": 0.6692063560227662,
+            "balanced_accuracy": 0.6089644159873291,
+            "warning_rate": 0.33125387320755334,
+            "total_cost": 3902243.0,
+            "cost_per_flight": 0.5512358171915253
+        },
+        "threshold_frozen": true,
+        "allow_test_threshold_adjustment": false,
+        "final_test_year": 2025,
+        "final_test_used": false
+    },
+    "evaluation_protocol": {
+        "test_year": 2025,
+        "test_start": "2025-01-01",
+        "test_end_exclusive": "2026-01-01",
+        "test_sample_fraction": 1.0,
+        "evaluation_population": "Complete eligible independent test population",
+        "prediction_horizon_hours": 3,
+        "primary_metric": "average_precision",
+        "secondary_probability_metrics": [
+            "roc_auc",
+            "brier_score"
+        ],
+        "classification_metrics": [
+            "precision",
+            "recall",
+            "f1_score",
+            "accuracy",
+            "balanced_accuracy",
+            "confusion_matrix"
+        ],
+        "diagnostic_analyses": [
+            "precision_recall_curve",
+            "roc_curve",
+            "calibration_curve",
+            "temporal_performance",
+            "subgroup_performance"
+        ],
+        "baseline_comparisons": [
+            "constant_probability",
+            "historical_route_disruption_rate"
+        ],
+        "classification_threshold": 0.2517319457498715,
+        "false_positive_cost": 1.0,
+        "false_negative_cost": 3.0,
+        "historical_encoding_policy": "fixed_reference",
+        "allow_model_selection": false,
+        "allow_model_retraining": false,
+        "allow_hyperparameter_optimization": false,
+        "allow_preprocessing_refitting": false,
+        "allow_historical_mapping_updates": false,
+        "allow_probability_calibration_fitting": false,
+        "allow_threshold_adjustment": false,
+        "allow_test_outcomes_for_feature_construction": false
+    },
+    "environment_metadata": {
+        "python_version": "3.11.5",
+        "operating_system": "Windows",
+        "architecture": "AMD64",
+        "packages": {
+            "numpy": "2.4.6",
+            "pandas": "3.1.1",
+            "scikit-learn": "1.9.1",
+            "duckdb": "2.0.0",
+            "joblib": "1.6.0",
+            "matplotlib": "3.11.2",
+            "psutil": "7.2.2",
+            "threadpoolctl": "3.8.0"
+        }
+    },
+    "verification": {
+        "model_initialization_passed": true,
+        "fitted_model_verification_passed": true,
+        "artifact_persistence_passed": true,
+        "artifact_reload_verification_passed": true,
+        "preprocessing_max_absolute_difference": 0.0,
+        "maximum_probability_difference": 4.440892098500626e-16,
+        "classification_mismatches": 0
+    },
+    "status": {
+        "model_training_completed": true,
+        "model_persistence_completed": true,
+        "artifact_reload_verified": true,
+        "model_frozen": true,
+        "preprocessing_frozen": true,
+        "historical_mapping_frozen": true,
+        "classification_threshold_frozen": true,
+        "independent_test_accessed_at_freeze": false
+    }
+}

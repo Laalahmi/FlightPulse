@@ -1,0 +1,6 @@
+check,passed
+Identical feature names and data types,True
+Correct number of features,True
+Identical population size,True
+No unmatched generated records,True
+No unmatched existing records,True

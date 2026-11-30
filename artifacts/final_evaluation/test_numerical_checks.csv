@@ -1,0 +1,11 @@
+check,violations,passed
+invalid_distances,0,True
+invalid_departure_hours,0,True
+invalid_arrival_hours,0,True
+invalid_weekdays,0,True
+invalid_months,0,True
+inconsistent_weekend_flags,0,True
+inconsistent_seasons,0,True
+inconsistent_routes,0,True
+invalid_departure_cycles,0,True
+invalid_arrival_cycles,0,True

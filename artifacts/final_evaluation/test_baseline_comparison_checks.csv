@@ -1,0 +1,8 @@
+check,passed
+Both reference baselines compared,True
+All three approaches have skill scores,True
+Constant baseline AP lift equals one,True
+Constant baseline Brier Skill Score equals zero,True
+All improvement calculations finite,True
+All skill scores finite,True
+Comparison figure successfully persisted,True

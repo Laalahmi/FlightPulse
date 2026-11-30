@@ -1,0 +1,19 @@
+check,passed
+Independent test readiness confirmed,True
+Final model frozen,True
+Frozen artifact integrity preserved,True
+Correct final model instance,True
+Correct positive class identified,True
+Model input feature count correct,True
+Model input feature order correct,True
+Frozen classification threshold preserved,True
+Valid classification threshold,True
+Constant baseline probability valid,True
+Historical route probabilities valid,True
+Historical cutoff precedes test period,True
+Prediction schema contains 14 columns,True
+Required evaluation metadata available,True
+All twelve test partitions available,True
+Complete eligible population selected,True
+Inference resource requirements satisfied,True
+Independent predictions not yet generated,True

@@ -1,0 +1,2 @@
+observations,invalid_distances,invalid_departure_hours,invalid_arrival_hours,invalid_weekdays,invalid_months,inconsistent_weekend_flags,inconsistent_seasons,inconsistent_routes,invalid_departure_cycles,invalid_arrival_cycles,missing_durations,out_of_range_durations,minimum_distance,maximum_distance,minimum_duration,maximum_duration
+7001618,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.0,7.0,31.0,5095.0,9.0,1510.0

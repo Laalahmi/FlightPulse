@@ -1,0 +1,13 @@
+check,passed
+All three prediction approaches evaluated,True
+Complete test population used,True
+All precision-recall coordinates valid,True
+All ROC coordinates valid,True
+Precision-recall recall coordinates monotonic,True
+ROC coordinates monotonic,True
+Precision-recall endpoints valid,True
+ROC endpoints valid,True
+Frozen operating point coordinates valid,True
+Frozen classification threshold preserved,True
+Frozen model artifact unchanged,True
+Discrimination figure successfully persisted,True

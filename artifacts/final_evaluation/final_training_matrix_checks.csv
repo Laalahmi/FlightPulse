@@ -1,0 +1,23 @@
+check,passed
+Correct feature matrix dimensions,True
+Correct target vector dimensions,True
+Correct feature names and order,True
+Feature and target indices aligned,True
+All features stored as float32,True
+Target stored as int8,True
+No missing feature values,True
+No infinite feature values,True
+No constant features,True
+All feature boundaries respected,True
+All binary indicators valid,True
+Exactly one active season per observation,True
+Season indicators consistent with calendar month,True
+Weekend indicator consistent with day of week,True
+Calendar and hour features integer-valued,True
+Cyclical time encodings valid,True
+No missing target values,True
+Target contains both binary classes only,True
+Original disruption count preserved,True
+Original non-disruption count preserved,True
+Original target prevalence preserved,True
+No feature scaling applied,True
