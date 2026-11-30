@@ -449,7 +449,6 @@ FlightPulse/
 │   ├── final_model/
 │   └── final_evaluation/
 │       └── figures/
-├── docs/
 ├── notebooks/
 │   ├── 01_data_ingestion_and_understanding.ipynb
 │   ├── 02_eda.ipynb

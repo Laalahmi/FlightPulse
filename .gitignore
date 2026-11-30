@@ -71,3 +71,7 @@ artifacts/final_evaluation/*
 !artifacts/final_evaluation/figures/*.png
 !artifacts/final_evaluation/figures/*.jpg
 !artifacts/final_evaluation/figures/*.svg
+
+
+# Local documentation
+docs/
